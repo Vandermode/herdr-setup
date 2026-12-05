@@ -26,13 +26,12 @@ def prepare(source, store, browser):
                 raise ValueError(f"Unsupported Powr revision at {old!r}")
             code = code.replace(old, new)
         replace("import contextlib", "import browser_process\nimport contextlib")
-        replace('    for name in CHROMIUM_NAMES:', '    if not override:\n        return ' + json.dumps(str(browser)) + '\n    for name in CHROMIUM_NAMES:')
-        replace('    me = os.getpid()\n    found = []\n    for entry in proc_root.iterdir():',
-                '    return browser_process.live(STATE_DIR, "watcher")\n')
-        # Replace the two Linux process enumerators as complete function bodies.
-        start = code.index('    return browser_process.live(STATE_DIR, "watcher")')
+        start = code.index('    for name in CHROMIUM_NAMES:', code.index('def find_chromium():'))
+        end = code.index('\ndef setup():', start)
+        code = code[:start] + '    return ' + json.dumps(str(browser)) + '\n\n' + code[end:]
+        start = code.index('def watcher_pids(')
         end = code.index('\ndef stop_watchers()', start)
-        code = code[:start] + '    return browser_process.live(STATE_DIR, "watcher")\n\n' + code[end:]
+        code = code[:start] + 'def watcher_pids():\n    return browser_process.live(STATE_DIR, "watcher")\n\n' + code[end:]
         start = code.index('def browser_pids(')
         end = code.index('\ndef quit_browser()', start)
         code = code[:start] + 'def browser_pids():\n    return browser_process.live(STATE_DIR, "browser")\n\n' + code[end:]

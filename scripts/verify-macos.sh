@@ -3,7 +3,7 @@
 set -euo pipefail
 export HERDR_APP_HOME="$RUNNER_TEMP/herdr-profile"
 export HC_HOME="$RUNNER_TEMP/herdr-core"
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 ./install-macos.sh
 herdr-app status
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
@@ -25,7 +25,29 @@ import json,sys
 status=json.load(open(sys.argv[1]))
 assert status["bridge"],status
 PY
+node --input-type=module - <<'JS'
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const profile = process.env.HERDR_APP_HOME;
+const {render} = await import(pathToFileURL(path.join(profile, 'mods/reader/renderer/render.mjs')));
+const blocks = await render({root:profile, file:path.join(profile, 'example.md'),
+  text: ['# Smoke test', '```mermaid', 'flowchart LR', ' A-->B', '```'].join('\n')});
+assert.ok(blocks.some(b => b.type === 'image'), JSON.stringify(blocks));
+JS
+python3 - <<'PY'
+import json, os
+from pathlib import Path
+profile=Path(os.environ["HERDR_APP_HOME"])
+p=profile/"settings.json"
+settings=json.loads(p.read_text())
+assert settings["zoom"]==1.2
+settings["font_ligatures"]=True
+p.write_text(json.dumps(settings))
+PY
+python3 "$cli/switchr.py" add codex custom
 ./install-macos.sh
+python3 "$cli/switchr.py" list --no-usage --json | python3 -c 'import json,sys; assert any(a["name"]=="custom" and a["pending"] for a in json.load(sys.stdin))'
 python3 - <<'PY'
 import json, os, subprocess
 from pathlib import Path
@@ -34,6 +56,7 @@ status=json.loads(subprocess.check_output(["herdr-app","status"]))
 assert status["layout"]=="main-powr",status
 assert not status.get("errors"),status["errors"]
 assert json.loads((profile/"settings.json").read_text())["zoom"]==1.2
+assert json.loads((profile/"settings.json").read_text())["font_ligatures"] is True
 assert json.loads((profile/"shared.json").read_text())["powr.modules"]["switchr"]
 assert (profile/"mods/md-files/main.js").is_file()
 PY

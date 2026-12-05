@@ -9,10 +9,6 @@
       "commit": "b7cdc54a7b7bd45848651b51396bf77c1e7c32d6"
     }
   },
-  "npm": {
-    "codex": "@openai/codex@0.174.0",
-    "claude": "@anthropic-ai/claude-code@2.1.47"
-  },
   "packages": {
     "desktop": {
       "version": "0.1.20",

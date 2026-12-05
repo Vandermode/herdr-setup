@@ -4,6 +4,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -123,10 +124,19 @@ def tools():
     if not shutil.which("agy"):
         src = package("agy")
         link("agy", src / "antigravity")
-    missing = {name: spec for name, spec in LOCK["npm"].items() if not shutil.which(name)}
+    missing = [name for name in ("claude", "codex") if not shutil.which(name)]
     if missing:
-        prefix = STORE / "cli"
-        run("npm", "install", "--prefix", prefix, "--no-audit", "--no-fund", *missing.values())
+        lockfile = ROOT / "cli/package-lock.json"
+        prefix = STORE / "cli" / hashlib.sha256(lockfile.read_bytes()).hexdigest()[:16]
+        if not prefix.exists():
+            prefix.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(dir=prefix.parent) as temp:
+                deps = Path(temp) / "deps"
+                deps.mkdir()
+                for name in ("package.json", "package-lock.json"):
+                    shutil.copy2(ROOT / "cli" / name, deps / name)
+                run("npm", "ci", "--prefix", deps, "--no-audit", "--no-fund")
+                deps.rename(prefix)
         for name in missing:
             link(name, prefix / "node_modules/.bin" / name)
 
@@ -188,7 +198,6 @@ def assemble(stage, reader, powr, browser):
     script = mods / "powr/main.js"
     body = script.read_text()
     for variable, filename in (("BRIDGE", "bridge.py"), ("SWITCHR", "switchr.py")):
-        import re
         body, hits = re.subn(r"(?m)^const " + variable + r" = .*?;$",
                               lambda _: "const " + variable + " = " + json.dumps(str(powr / filename)) + ";", body, count=1)
         assert hits == 1, variable
@@ -254,17 +263,26 @@ def main():
             with tempfile.TemporaryDirectory(dir=APP) as temp:
                 assemble(Path(temp), reader, powr, browser)
         run(sys.executable, powr / "bridge.py", "setup")
-        run(sys.executable, "-c", "import switchr; reg = switchr.load_registry(); "
-            "switchr.add('codex', 'secondary') if not switchr._taken(reg, 'codex', 'secondary') else None; "
-            "switchr.sync_programs()", cwd=powr)
+        receipt = APP / "data/herdr-setup/profile.json"
+        previous = json_file(receipt)
+        if not previous:
+            run(sys.executable, "-c", "import switchr; reg = switchr.load_registry(); "
+                "switchr.add('codex', 'secondary') if not switchr._taken(reg, 'codex', 'secondary') else None", cwd=powr)
+        run(sys.executable, "-c", "import switchr; switchr.sync_programs()", cwd=powr)
+        defaults = json_file(ROOT / "profile/settings.json")
         settings = json_file(APP / "settings.json")
-        settings.update(json_file(ROOT / "profile/settings.json"))
+        for key, value in defaults.items():
+            if key not in settings or not previous or settings[key] == previous.get("settings", {}).get(key):
+                settings[key] = value
         write_json(APP / "settings.json", settings)
         keys = json_file(APP / "keys.json")
         keys.setdefault("layout:main-powr", {}).setdefault("ctrl-shift-a", "mod.open:switchr-new-menu")
         keys.setdefault("layout:main-powr", {}).setdefault("alt-b", "mod.open:powr")
         write_json(APP / "keys.json", keys)
-        write_json(APP / "layouts/main-powr.json", json_file(ROOT / "profile/main-powr.json"))
+        layout_path = APP / "layouts/main-powr.json"
+        layout = json_file(ROOT / "profile/main-powr.json")
+        if not layout_path.exists() or not previous or json_file(layout_path) == previous.get("layout"):
+            write_json(layout_path, layout)
         for _ in range(15):
             if json.loads(output("herdr-app", "status")).get("layout") == "main-powr":
                 break
@@ -272,6 +290,7 @@ def main():
             time.sleep(1)
         else:
             raise RuntimeError("Herdr did not activate main-powr.")
+        write_json(receipt, {"settings": defaults, "layout": layout})
         print("Installed main-powr. Open Powr Pack for accounts or Open Remote Workspace to pair.")
 
 if __name__ == "__main__":
