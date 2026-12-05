@@ -1,0 +1,14 @@
+name: Verify Mac installation
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install, exercise and repeat on Apple silicon
+        run: bash scripts/verify-macos.sh

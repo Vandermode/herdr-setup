@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "herdr-reader": {
+      "url": "https://github.com/Vandermode/herdr-reader.git",
+      "commit": "15ee51d277a4389cc0e14c08b6a73b572646c872"
+    },
+    "herdr-powrpack": {
+      "url": "https://github.com/Vandermode/herdr-powrpack.git",
+      "commit": "b7cdc54a7b7bd45848651b51396bf77c1e7c32d6"
+    }
+  },
+  "npm": {
+    "codex": "@openai/codex@0.174.0",
+    "claude": "@anthropic-ai/claude-code@2.1.47"
+  },
+  "packages": {
+    "desktop": {
+      "version": "0.1.20",
+      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-macos-aarch64.tar.gz",
+      "sha256": "1b674decb1bd4b755f9edb946306ea1ea2e5cb8594ffecc1fe9f1b84073e7cfb"
+    },
+    "core": {
+      "version": "0.1.23",
+      "url": "https://releases.herdr.dev/core/0.1.23/herdr-core-macos-aarch64.tar.gz",
+      "sha256": "42627cb9328d181b80aaa82f64e4f404fd7df12f9f8c723269d7208d5ea76d09"
+    },
+    "node": {
+      "version": "24.23.0",
+      "url": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-arm64.tar.gz",
+      "sha256": "fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6"
+    },
+    "controller": {
+      "version": "0.28.0-powr-remote.1",
+      "url": "https://github.com/Vandermode/herdr-mobile-relay/releases/download/v0.28.0-powr-remote.1/herdr-remote-control-macos-arm64.zip",
+      "sha256": "0dfac566662a08a70140477f962b293a17101ba27bf71de3d04c1b1618a435ff"
+    },
+    "browser": {
+      "version": "158.0.8127.107",
+      "url": "https://storage.googleapis.com/chrome-for-testing-public/158.0.8127.107/mac-arm64/chrome-mac-arm64.zip",
+      "sha256": "e4d6b2ed13ff288fc7500bb6e7398a20c173e74457f8514c0fb930811952f300"
+    },
+    "gh": {
+      "version": "2.106.1",
+      "url": "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_macOS_arm64.zip",
+      "sha256": "629e8b6ea3d0e915091e65ef6477515c839885eba7c188383dc8773702c746d1"
+    },
+    "agy": {
+      "version": "1.5.25",
+      "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.25-4542227695927296/darwin-arm/cli_mac_arm64.tar.gz",
+      "sha512": "e007426b67a3fbff14bd954c1061cb839b3229562731a5a4968448bddcf4a68c0d6d55e5ed6de0bbf049673e31a4fd3b50522848b6e0c142996ed79352c2e40a"
+    }
+  }
+}

@@ -1,0 +1,81 @@
+# Herdr on a new Mac
+
+Use this recipe to open an existing shared workspace from a Mac, work in local projects and restore the Reader-enhanced Files pane. Each section can be installed independently. The reference desktop on 2026-12-05 ran Herdr 0.1.20 and herdr-core 0.1.23.
+
+For the complete preset on an Apple silicon Mac, clone this private repository and run `./install-macos.sh` from its root. The script installs the desktop, controller, local CLIs, the Powr account menu, Mac browser integration and Reader. It activates the checked-in personal layout. The individual installation steps below are useful if only one component is wanted.
+
+## Install Herdr
+
+Check the chip in **Apple menu → About This Mac**. For Apple silicon, drag the official Herdr app into Applications, open it there, and finish Core setup. On an Intel Mac, the desktop app requires a source build. The Intel release of the Remote Control plugin alone does not provide the desktop app. [Herdr downloads](https://herdr.dev/download/)
+
+In Terminal, check that the app and its CLI agree on the active layout. Add `~/.local/bin` to your login shell's PATH if necessary.
+
+```sh
+export PATH="$HOME/.local/bin:$PATH"
+herdr-app --version
+hc -V
+herdr-app status
+```
+
+## Connect to an existing remote workspace
+
+Only the native controller is required on a Mac that will use an existing relay share. The workstation owns its agent sessions and provider logins.
+
+On a fresh **Apple silicon** installation, run the following in Terminal. This downloads the pinned controller, verifies the release digest before extraction and checks that Herdr can load the mod. It stops if a controller is already installed.
+
+```sh
+(
+  set -eu
+  mods="${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods"
+  if [ -e "$mods/remote-control" ]; then
+    echo "A controller is already installed. Check it before replacing it." >&2
+    exit 1
+  fi
+  package=herdr-remote-control-macos-arm64.zip
+  url=https://github.com/Vandermode/herdr-mobile-relay/releases/download/v0.28.0-powr-remote.1
+  stage=$(mktemp -d)
+  cd "$stage"
+  curl -fL --retry 2 "$url/$package" -o "$package"
+  printf '%s  %s\n' 0dfac566662a08a70140477f962b293a17101ba27bf71de3d04c1b1618a435ff "$package" | shasum -a 256 -c -
+  unzip -q "$package"
+  herdr-app check "$stage/remote-control"
+  mkdir -p "$mods"
+  mv "$stage/remote-control" "$mods/"
+  herdr-app check "$mods/remote-control"
+)
+```
+
+On the desktop managing the existing share, open **Powr Pack → Remote Control → Pair device → Copy pairing link**. Transfer the one-time invitation privately to the Mac. In the Mac Herdr command palette choose **Open Remote Workspace → Pair from Clipboard**. On subsequent launches choose **Connect**. The Mac stores its own device credential in Keychain. Verify that an existing shared session opens and that closing and reopening the Mac pane reconnects. [Controller release](https://github.com/Vandermode/herdr-mobile-relay/releases/tag/v0.28.0-powr-remote.1)
+
+When the Mac has direct SSH access, Herdr also supports adding the workstation under **Settings → Machines**. The SSH workspace and the relay's shared-session pane provide different views. [Herdr guide](https://herdr.dev/guide/)
+
+## Add Reader and Files for Mac projects
+
+Open the Herdr layout in which you want the Files pane. Install Git, Python 3, Node.js 22 or newer and npm. Use the personal fork and its pinned revision. Run this block once in a fresh checkout location.
+
+```sh
+(
+  set -eu
+  mkdir -p "$HOME/Projects"
+  cd "$HOME/Projects"
+  git clone https://github.com/Vandermode/herdr-reader.git
+  cd herdr-reader
+  git checkout --detach 15ee51d277a4389cc0e14c08b6a73b572646c872
+  ./scripts/install.sh --files
+  herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
+)
+```
+
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/15ee51d277a4389cc0e14c08b6a73b572646c872)
+
+For work performed on the Mac itself, install the local agent CLIs you use and sign in on the Mac. To use GitHub from local projects, install GitHub CLI, check `gh auth status`, sign in with `gh auth login --hostname github.com --git-protocol https --web` if needed, and run `gh auth setup-git --hostname github.com`. Verify the selected identity with `gh api user --jq .login`. The Windows credential bridge, WSL distro setting and Wayland clipboard package apply only to the old machine. [GitHub CLI sign-in](https://cli.github.com/manual/gh_auth_login)
+
+## Restore the rest of the desktop
+
+The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
+
+The upstream Powr Pack installer at `b7cdc54a7b7bd45848651b51396bf77c1e7c32d6` sets up Linux browser integration and a systemd user service. This repository uses that fork's mods, account helper and menu generator with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile. [Powr Pack installer](https://github.com/Vandermode/herdr-powrpack/blob/b7cdc54a7b7bd45848651b51396bf77c1e7c32d6/install.py)
+
+## Keep this reproducible
+
+Keep this file as `RECIPE.md` in a private `herdr-setup` repository. Track the plugin revisions, release digests, preferred layouts and intentional shortcut overrides there. Keep plugin code in its existing forks. Record the app and Core versions that pass the Mac checks whenever updating a pin. Recreate local project paths on each computer and pair each device independently. Keep OAuth tokens, SSH keys, pairing invitations, conversation history and the app's live data directories out of version control.
