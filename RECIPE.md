@@ -72,9 +72,11 @@ For work performed on the Mac itself, install the local agent CLIs you use and s
 
 ## Restore the rest of the desktop
 
+The **+** menu shows **Grok** when the active workspace has the Grok CLI installed. The Mac installer supplies the official Grok Build executable on a fresh Mac. Complete its own sign-in on each machine where you use it.
+
 The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
 
-The upstream Powr Pack installer at `b7cdc54a7b7bd45848651b51396bf77c1e7c32d6` sets up Linux browser integration and a systemd user service. This repository uses that fork's mods, account helper and menu generator with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile. [Powr Pack installer](https://github.com/Vandermode/herdr-powrpack/blob/b7cdc54a7b7bd45848651b51396bf77c1e7c32d6/install.py)
+The upstream Powr Pack installer at `12f025a13cb08ccb9572bfd67bb353910c4400ac` sets up Linux browser integration and a systemd user service. This repository uses that fork's mods, account helper and menu generator with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile. [Powr Pack installer](https://github.com/Vandermode/herdr-powrpack/blob/12f025a13cb08ccb9572bfd67bb353910c4400ac/install.py)
 
 ## Keep this reproducible
 

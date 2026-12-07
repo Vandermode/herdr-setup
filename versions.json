@@ -6,10 +6,16 @@
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",
-      "commit": "b7cdc54a7b7bd45848651b51396bf77c1e7c32d6"
+      "commit": "12f025a13cb08ccb9572bfd67bb353910c4400ac"
     }
   },
   "packages": {
+    "grok": {
+      "version": "2.0.13",
+      "url": "https://storage.googleapis.com/grok-build-public-artifacts/cli/unified/agent-host-2.0.13-macos-aarch64",
+      "sha256": "f32e573dfcc432013d72bfba2f185999040760ca2a1609bbae72a63f599921aa",
+      "executable": "grok"
+    },
     "desktop": {
       "version": "0.1.20",
       "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-macos-aarch64.tar.gz",

@@ -45,7 +45,11 @@ def package(name):
             raise ValueError("Download checksum mismatch for " + name)
         tree = Path(temp) / "contents"
         tree.mkdir()
-        if info["url"].endswith(".zip"):
+        if "executable" in info:
+            binary = tree / info["executable"]
+            archive.rename(binary)
+            binary.chmod(0o755)
+        elif info["url"].endswith(".zip"):
             run("ditto", "-x", "-k", archive, tree)
         else:
             run("tar", "-xzf", archive, "-C", tree)
@@ -124,6 +128,8 @@ def tools():
     if not shutil.which("agy"):
         src = package("agy")
         link("agy", src / "antigravity")
+    if not shutil.which("grok"):
+        link("grok", package("grok") / "grok")
     missing = [name for name in ("claude", "codex") if not shutil.which(name)]
     if missing:
         lockfile = ROOT / "cli/package-lock.json"

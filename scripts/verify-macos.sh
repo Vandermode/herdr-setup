@@ -15,7 +15,7 @@ if isinstance(rows,dict):
     rows=rows["accounts"]
 assert any(r["kind"]=="codex" and r["name"]=="secondary" and r["pending"] for r in rows),rows
 PY
-for exe in gh agy claude codex; do "$exe" --version; done
+for exe in gh agy claude codex grok; do "$exe" --version; done
 herdr-app do mod.open --name remote-control
 herdr-app do mod.open --name remote-control
 python3 "$cli/bridge.py" --app launch
