@@ -296,6 +296,11 @@ def main():
             time.sleep(1)
         else:
             raise RuntimeError("Herdr did not activate main-powr.")
+        sender = package("terminal-notifier") / "terminal-notifier.app"
+        registrar = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+        run(registrar, "-f", sender)
+        run(sys.executable, powr / "scripts/macos_agent_notifications.py", "--notifier",
+            sender / "Contents/MacOS/terminal-notifier", "install")
         write_json(receipt, {"settings": defaults, "layout": layout})
         print("Installed main-powr. Open Powr Pack for accounts or Open Remote Workspace to pair.")
 

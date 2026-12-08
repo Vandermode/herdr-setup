@@ -6,10 +6,15 @@
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",
-      "commit": "12f025a13cb08ccb9572bfd67bb353910c4400ac"
+      "commit": "d8763ab39e43e48bb6fbfdfef95b57dc8395ac7e"
     }
   },
   "packages": {
+    "terminal-notifier": {
+      "version": "3.1.0",
+      "url": "https://github.com/julienXX/terminal-notifier/releases/download/3.1.0/terminal-notifier-3.1.0.zip",
+      "sha256": "e969d4ae20287da1ba55495ae31dcedd8e9069deb8ce4eed24f6561a5fc3e4d5"
+    },
     "grok": {
       "version": "2.0.13",
       "url": "https://storage.googleapis.com/grok-build-public-artifacts/cli/unified/agent-host-2.0.13-macos-aarch64",

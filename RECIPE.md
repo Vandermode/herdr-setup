@@ -76,7 +76,9 @@ The **+** menu shows **Grok** when the active workspace has the Grok CLI install
 
 The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
 
-The upstream Powr Pack installer at `12f025a13cb08ccb9572bfd67bb353910c4400ac` sets up Linux browser integration and a systemd user service. This repository uses that fork's mods, account helper and menu generator with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile. [Powr Pack installer](https://github.com/Vandermode/herdr-powrpack/blob/12f025a13cb08ccb9572bfd67bb353910c4400ac/install.py)
+The Powr Pack installer sets up Linux browser integration and a systemd user service. This repository uses the revision in `versions.json` with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile.
+
+The Mac preset installs the Powr Pack notification listener as a per-user LaunchAgent. It listens for local and connected remote Core sessions reporting `blocked` or a finished turn. Notification Center shows the agent, machine and workspace. Click to return to Herdr and select the original session when Core can identify it. Allow **terminal-notifier** on the first notification. For banners over other applications, choose **Banners** or **Alerts** in **System Settings → Notifications → terminal-notifier** and allow notifications in the current Focus mode. [Notification listener and uninstall instructions](https://github.com/Vandermode/herdr-powrpack#macos-agent-notifications)
 
 ## Keep this reproducible
 

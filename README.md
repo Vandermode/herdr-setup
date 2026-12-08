@@ -12,4 +12,6 @@ Use your authenticated GitHub CLI (`gh repo clone Vandermode/herdr-setup`) or SS
 
 Open **Powr Pack → Switchr** to sign in to your Mac-local accounts. Open **Open Remote Workspace → Pair from Clipboard** to enroll this Mac with an existing share. Server accounts remain on their host. Windows-only Frieren layouts and session importers are outside this active Mac profile.
 
+The installer also enables native Mac notifications when local or connected remote agents need input or finish. Allow **terminal-notifier** when macOS first asks. Click the banner to return to Herdr. On an existing Mac, run `git pull --ff-only` followed by `./install-macos.sh` from this checkout.
+
 The [recipe](RECIPE.md) documents the components, manual installation and device pairing. [versions.json](versions.json) pins the sources and download digests. Keep sign-in tokens, private keys, workspace data and device invitations on their respective machines.
