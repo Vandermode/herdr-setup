@@ -53,7 +53,8 @@ time.sleep(30)
 """)
             def tab(name, command):
                 subprocess.run(["herdr-app", "do", "tab.new", "--name", name, "--argv", json.dumps(command)], check=True)
-            tab("Notification probe", [sys.executable, str(test)])
+            subprocess.run(["herdr-app", "do", "space.new", "--name", "Notifications", "--folder", str(root),
+                            "--tab", "Notification probe", "--argv", json.dumps([sys.executable, str(test)])], check=True)
             def terminal():
                 spaces = json.loads(subprocess.check_output(["herdr-app", "ls"]))["spaces"]
                 return next((p["terminal"] for s in spaces for t in s["tabs"] if t.get("name") == "Notification probe"
