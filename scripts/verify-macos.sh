@@ -9,6 +9,7 @@ herdr-app status
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
 python3 "$cli/tests/test_macos_notifications.py"
 python3 scripts/verify_mac_notifications.py
+python3 scripts/verify_tab_move.py
 python3 "$cli/switchr.py" list --no-usage --json >"$RUNNER_TEMP/accounts.json"
 python3 - "$RUNNER_TEMP/accounts.json" <<'PY'
 import json, sys
