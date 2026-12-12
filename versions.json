@@ -6,7 +6,7 @@
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",
-      "commit": "63735bfa36b86bc40ed1ebdb3ee1f2372ff8c899"
+      "commit": "3cffc23ba08545be31fd055464f704e3ad7d1d2b"
     }
   },
   "packages": {
