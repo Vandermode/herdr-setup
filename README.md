@@ -18,9 +18,9 @@ The [recipe](RECIPE.md) documents the components, manual installation and device
 
 ## Right-side file previews
 
-The Apple silicon installer includes the Reader preview mods and compiles the local PDF renderer with Swift. Use a normal click on a Codex file link, or Command-click a path in a terminal. The right panel reuses the same space. On Codex CLI 0.177.1 the adapter uses the English file-panel prompts to request the path and hide its built-in sidebar. Use **右侧预览** if it remains open.
+The Apple silicon installer includes the Reader preview mods and compiles the local PDF renderer with Swift. A normal click stays in Codex. **Command-click** a supported terminal file link to open it directly in Reader. To transfer a file from the Codex sidebar, click **Preview** in the pane header. Only that explicit action uses the English file-panel prompts in Codex CLI 0.177.1 to request the path and hide the sidebar.
 
-**本机打开** opens local originals or independent copies of remote files (up to 100 MiB) with the default Mac application. Local edits to copies do not sync back. Remote PDF previews require Python 3 and Poppler (pdfinfo and pdftoppm) on the host. See [Reader](https://github.com/Vandermode/herdr-reader) for supported formats.
+**Open locally** opens local originals or independent copies of remote files (up to 100 MiB) with the default Mac application. Local edits to copies do not sync back. Remote PDF previews require Python 3 and Poppler (pdfinfo and pdftoppm) on the host. See [Reader](https://github.com/Vandermode/herdr-reader) for supported formats.
 
 For native hover highlighting, install Rust 1.95.0 and Zig 0.16.0 and run the following in this checkout.
 

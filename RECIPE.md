@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 2142b8ffd58d27760b4a73badff5abe7587c3e24
+  git checkout --detach 80504152be4089c8d2dc25b0c53856f41f085549
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/2142b8ffd58d27760b4a73badff5abe7587c3e24)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/80504152be4089c8d2dc25b0c53856f41f085549)
 
 For work performed on the Mac itself, install the local agent CLIs you use and sign in on the Mac. To use GitHub from local projects, install GitHub CLI, check `gh auth status`, sign in with `gh auth login --hostname github.com --git-protocol https --web` if needed, and run `gh auth setup-git --hostname github.com`. Verify the selected identity with `gh api user --jq .login`. The Windows credential bridge, WSL distro setting and Wayland clipboard package apply only to the old machine. [GitHub CLI sign-in](https://cli.github.com/manual/gh_auth_login)
 
