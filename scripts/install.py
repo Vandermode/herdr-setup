@@ -165,6 +165,29 @@ def write_json(path, value):
     os.replace(f.name, path)
 
 
+PREVIEW_MODS = ("file-preview", "preview-pane")
+OWNED = ("reader", "md-files", "powr", "spacr", "switchr-agents", "switchr-new-menu",
+         "switchr-sheet-tabs", "remote-control") + PREVIEW_MODS
+
+
+def matching_preview(source, target):
+    # The first manually installed preview has no ownership marker. Only adopt
+    # identical sources. Generated declarations and the Swift build can vary.
+    if target.name not in PREVIEW_MODS or target.is_symlink() or not target.is_dir():
+        return False
+    def files(folder):
+        return {p.name: p.read_bytes() for p in folder.iterdir()
+                if p.name not in {"render-mac", "jsconfig.json", "gpui-kit.d.ts", ".DS_Store"}
+                and p.is_file()}
+    if any(item.is_symlink() or not item.is_file() for item in target.iterdir()):
+        return False
+    expected, actual = files(source), files(target)
+    for name in ("LICENSE", "NOTICE"):
+        if name not in actual:
+            expected.pop(name, None)
+    return actual == expected
+
+
 def publish(source, target):
     # Managed directories get an atomic first install. A repeated install reuses
     # them, which also keeps local edits and Reader's npm install intact.
@@ -173,7 +196,7 @@ def publish(source, target):
     if target.exists():
         if (target / marker).is_file() and (target / marker).read_text().strip() == revision:
             return
-        if not (target / marker).exists():
+        if not (target / marker).exists() and not matching_preview(source, target):
             raise ValueError(f"{target} is already installed outside this recipe. Back it up and move it aside to adopt this profile.")
         backup = APP / "backups/herdr-setup" / (target.name + "." + str(time.time_ns()))
         backup.parent.mkdir(parents=True, exist_ok=True)
@@ -235,14 +258,17 @@ def assemble(stage, reader, powr, browser):
             shutil.copy2(item, mods / "md-files" / item.name)
     shutil.copy2(reader / "mods/reader/main.js", mods / "md-files/reader.js")
     copy(package("controller") / "remote-control", mods / "remote-control")
-    for name in ("reader", "md-files", "powr", "spacr", "switchr-agents", "switchr-sheet-tabs", "switchr-new-menu", "remote-control"):
+    run(reader / "scripts/stage-preview-macos", mods)
+    for name in OWNED:
         run("herdr-app", "check", mods / name)
         publish(mods / name, system / name)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
+    parser.add_argument("--build-preview", action="store_true",
+                        help="Build Herdr Preview beside Herdr.app with Rust and Zig")
+    args = parser.parse_args()
     if sys.platform != "darwin" or os.uname().machine != "arm64":
         raise SystemExit("Requires an Apple silicon Mac.")
     BIN.mkdir(parents=True, exist_ok=True)
@@ -260,12 +286,11 @@ def main():
         if not browser.is_file():
             raise ValueError(f"Browser binary missing from {browser.parent}")
         powr = prepare(checkout("herdr-powrpack"), STORE, browser)
-        owned = ("reader", "md-files", "powr", "spacr", "switchr-agents", "switchr-new-menu", "switchr-sheet-tabs", "remote-control")
         revision = output("git", "-C", ROOT, "rev-parse", "HEAD")
         def current(name):
             marker = APP / "mods" / name / ".herdr-setup-revision"
             return marker.is_file() and marker.read_text().strip() == revision
-        if not all(map(current, owned)):
+        if not all(map(current, OWNED)):
             with tempfile.TemporaryDirectory(dir=APP) as temp:
                 assemble(Path(temp), reader, powr, browser)
         run(sys.executable, powr / "bridge.py", "setup")
@@ -302,6 +327,8 @@ def main():
         run(sys.executable, powr / "scripts/macos_agent_notifications.py", "--notifier",
             sender / "Contents/MacOS/terminal-notifier", "install")
         write_json(receipt, {"settings": defaults, "layout": layout})
+        if args.build_preview:
+            run(checkout("herdr-app") / "scripts/install-preview-macos")
         print("Installed main-powr. Open Powr Pack for accounts or Open Remote Workspace to pair.")
 
 if __name__ == "__main__":

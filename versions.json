@@ -2,11 +2,15 @@
   "sources": {
     "herdr-reader": {
       "url": "https://github.com/Vandermode/herdr-reader.git",
-      "commit": "15ee51d277a4389cc0e14c08b6a73b572646c872"
+      "commit": "2142b8ffd58d27760b4a73badff5abe7587c3e24"
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",
       "commit": "ffb96683ddc7a90377f269ab9ae7aee56a7696ac"
+    },
+    "herdr-app": {
+      "url": "https://github.com/Vandermode/herdr-app.git",
+      "commit": "eb54c3f91504bec7d729e18a632a342243dbe898"
     }
   },
   "packages": {
@@ -22,9 +26,9 @@
       "executable": "grok"
     },
     "desktop": {
-      "version": "0.1.20",
-      "url": "https://releases.herdr.dev/app/0.1.20/herdr-app-macos-aarch64.tar.gz",
-      "sha256": "1b674decb1bd4b755f9edb946306ea1ea2e5cb8594ffecc1fe9f1b84073e7cfb"
+      "version": "0.1.21",
+      "url": "https://releases.herdr.dev/app/0.1.21/herdr-app-macos-aarch64.tar.gz",
+      "sha256": "059211c15036c5c71ae5c8dd6b7f628c787d60cfd1d189314f50c88d6a2345dc"
     },
     "core": {
       "version": "0.1.23",

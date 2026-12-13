@@ -334,7 +334,7 @@
                     "pane": {
                       "header": {
                         "content": {
-                          "mod": "sheet-pane"
+                          "mod": "preview-pane"
                         },
                         "height": 32,
                         "program_background": true
@@ -355,6 +355,22 @@
                     }
                   },
                   "background": "border"
+                },
+                {
+                  "id": "document-preview",
+                  "type": "block",
+                  "content": {
+                    "mod": "file-preview",
+                    "props": {
+                      "docked": true
+                    }
+                  },
+                  "size": {
+                    "px": 636
+                  },
+                  "min": 330,
+                  "max": 1440,
+                  "hidden": true
                 },
                 {
                   "id": "panel",
@@ -448,5 +464,8 @@
     12,
     16
   ],
-  "preview": "mods/sheet-tabs/preview.svg"
+  "preview": "mods/sheet-tabs/preview.svg",
+  "link_handlers": [
+    "file-preview"
+  ]
 }

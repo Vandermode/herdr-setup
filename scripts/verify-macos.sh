@@ -63,3 +63,20 @@ assert json.loads((profile/"settings.json").read_text())["font_ligatures"] is Tr
 assert json.loads((profile/"shared.json").read_text())["powr.modules"]["switchr"]
 assert (profile/"mods/md-files/main.js").is_file()
 PY
+python3 - <<'PY'
+import json, os, subprocess
+from pathlib import Path
+app = Path(os.environ['HERDR_APP_HOME'])
+layout = json.loads((app / 'layouts/main-powr.json').read_text())
+assert 'file-preview' in layout['link_handlers']
+def walk(node):
+    yield node
+    for child in node.get('children', []):
+        yield from walk(child)
+nodes = {n['id']: n for n in walk(layout) if 'id' in n}
+assert nodes['main']['content']['pane']['header']['content']['mod'] == 'preview-pane'
+assert nodes['document-preview']['content'] == {'mod':'file-preview','props':{'docked':True}}
+assert os.access(app / 'mods/file-preview/render-mac', os.X_OK)
+for mod in ['file-preview', 'preview-pane']:
+    subprocess.run(['herdr-app','check', app/'mods'/mod],check=True)
+PY

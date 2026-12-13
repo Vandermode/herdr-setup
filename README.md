@@ -8,10 +8,26 @@ cd herdr-setup
 ./install-macos.sh
 ```
 
-Use your authenticated GitHub CLI (`gh repo clone Vandermode/herdr-setup`) or SSH to clone the private repository if preferred. Run the script again to resume an interrupted setup. It installs missing binaries under your user account, opens Herdr, and activates the pinned `main-powr` layout with Switchr, Browsr, Spacr, Reader/Files and the native Remote Control client. It also installs missing local Codex, Claude Code, Antigravity, Grok Build and GitHub CLI executables. Existing programs on PATH take precedence. Add `export PATH="$HOME/.local/bin:$PATH"` to your login shell if you want these commands in Terminal.
+You can use the GitHub CLI (`gh repo clone Vandermode/herdr-setup`) or SSH to clone the repository if preferred. Run the script again to resume an interrupted setup. It installs missing binaries under your user account, opens Herdr, and activates the pinned `main-powr` layout with Switchr, Browsr, Spacr, Reader/Files and the native Remote Control client. It also installs missing local Codex, Claude Code, Antigravity, Grok Build and GitHub CLI executables. Existing programs on PATH take precedence. Add `export PATH="$HOME/.local/bin:$PATH"` to your login shell if you want these commands in Terminal.
 
 Open **Powr Pack → Switchr** to sign in to your Mac-local accounts. Open **Open Remote Workspace → Pair from Clipboard** to enroll this Mac with an existing share. Server accounts remain on their host. Windows-only Frieren layouts and session importers are outside this active Mac profile.
 
 The installer also enables native Mac notifications when local or connected remote agents need input or finish. Allow **terminal-notifier** when macOS first asks. Click the banner to return to Herdr. On an existing Mac, run `git pull --ff-only` followed by `./install-macos.sh` from this checkout.
 
 The [recipe](RECIPE.md) documents the components, manual installation and device pairing. [versions.json](versions.json) pins the sources and download digests. Keep sign-in tokens, private keys, workspace data and device invitations on their respective machines.
+
+## Right-side file previews
+
+The Apple silicon installer includes the Reader preview mods and compiles the local PDF renderer with Swift. Use a normal click on a Codex file link, or Command-click a path in a terminal. The right panel reuses the same space. On Codex CLI 0.177.1 the adapter uses the English file-panel prompts to request the path and hide its built-in sidebar. Use **右侧预览** if it remains open.
+
+**本机打开** opens local originals or independent copies of remote files (up to 100 MiB) with the default Mac application. Local edits to copies do not sync back. Remote PDF previews require Python 3 and Poppler (pdfinfo and pdftoppm) on the host. See [Reader](https://github.com/Vandermode/herdr-reader) for supported formats.
+
+For native hover highlighting, install Rust 1.95.0 and Zig 0.16.0 and run the following in this checkout.
+
+```sh
+./install-macos.sh --build-preview
+```
+
+Quit Herdr and open **Herdr Preview** from the user Applications folder. The [pinned desktop fork](https://github.com/Vandermode/herdr-app/tree/feature/link-hover) shares your existing core and configuration. It is locally signed and does not install official desktop updates. The original Herdr.app stays available. Without the build option, the profile uses the existing desktop or installs official 0.1.21 on a fresh Mac. Upgrade older desktops to at least 0.1.21 before using terminal link handlers.
+
+The [100 MiB upload fork](https://github.com/Vandermode/herdr-core/tree/feature/stream-100mib) is maintained separately. This installer preserves an existing hc installation and uses the official package when hc is absent.

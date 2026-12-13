@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 15ee51d277a4389cc0e14c08b6a73b572646c872
+  git checkout --detach 2142b8ffd58d27760b4a73badff5abe7587c3e24
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/15ee51d277a4389cc0e14c08b6a73b572646c872)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/2142b8ffd58d27760b4a73badff5abe7587c3e24)
 
 For work performed on the Mac itself, install the local agent CLIs you use and sign in on the Mac. To use GitHub from local projects, install GitHub CLI, check `gh auth status`, sign in with `gh auth login --hostname github.com --git-protocol https --web` if needed, and run `gh auth setup-git --hostname github.com`. Verify the selected identity with `gh api user --jq .login`. The Windows credential bridge, WSL distro setting and Wayland clipboard package apply only to the old machine. [GitHub CLI sign-in](https://cli.github.com/manual/gh_auth_login)
 
@@ -78,8 +78,10 @@ The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled
 
 The Powr Pack installer sets up Linux browser integration and a systemd user service. This repository uses the revision in `versions.json` with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile.
 
+For the right-hand document viewer and native link highlighting, see [the preview installation instructions](README.md#right-side-file-previews). The standalone Files command above only connects the Files pane.
+
 The Mac preset installs the Powr Pack notification listener as a per-user LaunchAgent. It listens for local and connected remote Core sessions reporting `blocked` or a finished turn. Notification Center shows the agent, machine and workspace. Click to return to Herdr and select the original session when Core can identify it. Allow **terminal-notifier** on the first notification. For banners over other applications, choose **Banners** or **Alerts** in **System Settings → Notifications → terminal-notifier** and allow notifications in the current Focus mode. [Notification listener and uninstall instructions](https://github.com/Vandermode/herdr-powrpack#macos-agent-notifications)
 
 ## Keep this reproducible
 
-Keep this file as `RECIPE.md` in a private `herdr-setup` repository. Track the plugin revisions, release digests, preferred layouts and intentional shortcut overrides there. Keep plugin code in its existing forks. Record the app and Core versions that pass the Mac checks whenever updating a pin. Recreate local project paths on each computer and pair each device independently. Keep OAuth tokens, SSH keys, pairing invitations, conversation history and the app's live data directories out of version control.
+Keep this file as `RECIPE.md` in the `herdr-setup` repository. Track the plugin revisions, release digests, preferred layouts and intentional shortcut overrides there. Keep plugin code in its existing forks. Record the app and Core versions that pass the Mac checks whenever updating a pin. Recreate local project paths on each computer and pair each device independently. Keep OAuth tokens, SSH keys, pairing invitations, conversation history and the app's live data directories out of version control.
