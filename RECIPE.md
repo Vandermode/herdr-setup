@@ -76,6 +76,8 @@ The **+** menu shows **Grok** when the active workspace has the Grok CLI install
 
 The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
 
+In **Agents**, hover over a truncated title to read it in full. Custom pane and single-agent tab names take priority. Switchr shows live Codex and Claude titles beside the folder and keeps the account badge on the right. For remote Antigravity titles, update Switchr on the Linux host to the pinned Powr Pack revision as well. The lookup requires the foreground CLI's open conversation lock and local title index. Without a reliable match the row uses the app name.
+
 The Powr Pack installer sets up Linux browser integration and a systemd user service. This repository uses the revision in `versions.json` with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile.
 
 For the right-hand document viewer and native link highlighting, see [the preview installation instructions](README.md#right-side-file-previews). The standalone Files command above only connects the Files pane.
