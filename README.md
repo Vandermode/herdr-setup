@@ -16,6 +16,12 @@ The installer also enables native Mac notifications when local or connected remo
 
 The [recipe](RECIPE.md) documents the components, manual installation and device pairing. [versions.json](versions.json) pins the sources and download digests. Keep sign-in tokens, private keys, workspace data and device invitations on their respective machines.
 
+## Slurm Jobs
+
+In Herdr, press **Cmd-Shift-P**, type `orix` or `slurm`, and select **Slurm Jobs**. You can also open **Jobs** below **Agents**. A single configured cluster appears by name, for example **ORIX Jobs**.
+
+For a queue reached through a workstation, follow the [gateway setup](RECIPE.md#workspace-tools-and-continuous-previews). Store the route in the Mac's local Herdr profile. It stays separate from the public installation files.
+
 ## Right-side file previews
 
 The Apple silicon installer includes the Reader preview mods and compiles the local PDF renderer with Swift. A normal click stays in Codex. **Command-click** a supported terminal file link to open it directly in Reader. To transfer a file from the Codex sidebar, click **Preview** in the pane header. Only that explicit action uses the English file-panel prompts in Codex CLI 0.177.1 to request the path and hide the sidebar.

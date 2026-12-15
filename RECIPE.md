@@ -2,7 +2,7 @@
 
 Use this recipe to open an existing shared workspace from a Mac, work in local projects and restore the Reader-enhanced Files pane. Each section can be installed independently. The reference desktop on 2026-12-05 ran Herdr 0.1.20 and herdr-core 0.1.23.
 
-For the complete preset on an Apple silicon Mac, clone this private repository and run `./install-macos.sh` from its root. The script installs the desktop, controller, local CLIs, the Powr account menu, Mac browser integration and Reader. It activates the checked-in personal layout. The individual installation steps below are useful if only one component is wanted.
+For the complete preset on an Apple silicon Mac, clone this repository and run `./install-macos.sh` from its root. The script installs the desktop, controller, local CLIs, the Powr account menu, Mac browser integration and Reader. It activates the checked-in personal layout. The individual installation steps below are useful if only one component is wanted.
 
 ## Install Herdr
 
@@ -88,7 +88,11 @@ For the right-hand document viewer and native link highlighting, see [the previe
 
 The full profile installs Reader's continuous PDF view, code and log previews and **Jobs**, **Transfers** and **Dictate** below Agents. Cmd-click a source citation such as `train.py:12-17` and check its selection in the same dock used for PDFs. The file handler comes before the download fallback. No separate Viewr installation is needed.
 
-**Jobs** follows connected Slurm machines. For a jump through a workstation, configure a private `data/workspace-tools/routes.json` on this Mac using [Reader's route format](https://github.com/Vandermode/herdr-reader#code-and-workspace-tools). Confirm that the workstation can already log in to the cluster without prompts. Leave keys on that workstation.
+**Jobs** checks the local machine and connected Herdr Core machines for Slurm. If the cluster is behind a workstation, set up the route once on each desktop.
+
+1. Run `hc machine ls` on the Mac and check that the workstation is connected. The route's `on` field must match the machine name on this Mac. Confirm that the workstation can already log in to the cluster without prompts.
+2. Store [Reader's route file](https://github.com/Vandermode/herdr-reader#code-and-workspace-tools) at `~/.config/herdr-app/data/workspace-tools/routes.json` on the Mac. With a custom profile, use `$HERDR_APP_HOME/data/workspace-tools/routes.json`. If you already use the same gateway from Windows, you can privately transfer just that file from `%USERPROFILE%\.config\herdr-app\data\workspace-tools\routes.json`. Merge entries if the Mac already has routes.
+3. Leave the SSH key on the workstation. Its path in the route refers to the workstation. Keep the route file out of this public repository. Click **Refresh** in **Jobs** to reload it.
 
 With one configured cluster such as ORIX, look for **ORIX Jobs** below **Agents**. It opens the first time and remembers a manual collapse. Choose **Expand** to see the full queue or **Refresh** to check now. With the sidebar hidden, open **Search or run** (Cmd-Shift-P on macOS, Ctrl-Shift-P on Windows), type `orix` or `slurm`, and select **Slurm Jobs**. The queue rechecks when the gateway connects and every minute thereafter.
 
