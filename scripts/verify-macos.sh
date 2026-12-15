@@ -6,6 +6,8 @@ export HC_HOME="$RUNNER_TEMP/herdr-core"
 export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 ./install-macos.sh
 herdr-app status
+reader_pin=$(python3 -c 'import json; print(json.load(open("versions.json"))["sources"]["herdr-reader"]["commit"][:12])')
+python3 -I "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/transfer-core.py"
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
 python3 "$cli/tests/test_macos_notifications.py"
 python3 scripts/verify_mac_notifications.py

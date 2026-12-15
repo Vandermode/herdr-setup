@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 4f050ad35a32c1a90c979758158e8bd6cffaef76
+  git checkout --detach e1a9df7f31876197216fc8aa92f4028643800fc3
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/4f050ad35a32c1a90c979758158e8bd6cffaef76)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/e1a9df7f31876197216fc8aa92f4028643800fc3)
 
 In the full preset, use **∑ Math** in the focused Codex header for LaTeX in the selection or the current view. Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
 
@@ -97,6 +97,41 @@ For optional offline dictation, run `bash ~/.config/herdr-app/mods/workspace-too
 To update an existing Windows main-powr profile with the Reader renderer already installed, run `python scripts/update-workspace-windows.py PATH_TO_READER_CHECKOUT` from this repository. The full Reader checkout must contain the pinned commit and its previous version. This command verifies and backs up the affected files. It preserves unrelated layout and shortcut changes. Ctrl-Shift-M opens Dictate if available. Run the voice setup script from Ubuntu WSL using the mounted Windows path to the mod. The Mac and Windows installs keep their own host configuration and transfer state.
 
 The Mac preset installs the Powr Pack notification listener as a per-user LaunchAgent. It listens for local and connected remote Core sessions reporting `blocked` or a finished turn. Notification Center shows the agent, machine and workspace. Click to return to Herdr and select the original session when Core can identify it. Allow **terminal-notifier** on the first notification. For banners over other applications, choose **Banners** or **Alerts** in **System Settings → Notifications → terminal-notifier** and allow notifications in the current Focus mode. [Notification listener and uninstall instructions](https://github.com/Vandermode/herdr-powrpack#macos-agent-notifications)
+
+### Windows SSH for a WSL-backed desktop
+
+When the Windows desktop selects an Ubuntu WSL backend, check `hc machine ls` inside that
+distribution. The native Windows CLI has its own machine list. A `needs_login` line can
+mean the Windows SSH client has a working identity while Linux SSH has none.
+
+On a fresh setup, replace `lab` with a trusted, simple SSH alias from the Windows
+OpenSSH configuration. In WSL, first check the hostname with batch login and strict
+host-key verification. The workstation must already run the intended Herdr Core.
+
+```sh
+via='/mnt/c/Windows/System32/OpenSSH/ssh.exe -x -T -a -o BatchMode=yes -o StrictHostKeyChecking=yes -o ClearAllForwardings=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 lab'
+/bin/sh -c "$via hostname"
+hc machine add --via "$via" --name lab
+hc machine ls
+hc exec --on lab -- hostname
+```
+
+Use only a fixed trusted command for `--via`. Core stores the command and reuses it
+on reconnect. Windows keeps the private key. No change to Linux SSH defaults or
+the workstation's authorized keys is needed. This route requires network access
+to the host. It does not provide an internet relay.
+
+For an existing disconnected entry, preserve its name, remote session and Core ID.
+Back up the local Core machine registry privately. Probe the new route in an isolated
+Core session and check that its ID matches before replacing the disconnected entry.
+The desktop matches workspaces to the original machine name. Check both
+`hc machine ls` and `hc ls` after the switch. Leave remote terminals running.
+Never commit the registry, host configuration or key material.
+
+**Transfer check.** The app launches commands through `hc exec`, whose child processes
+end with the command. The pinned worker uses `hc run --bg --rm` for downloads. Run
+`python3 -I tests/transfer-core.py` in the pinned Reader checkout to verify this path
+between isolated Core sessions without accessing the workstation.
 
 ## Keep this reproducible
 

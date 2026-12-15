@@ -12,7 +12,7 @@ from workspace_layout import add_workspace_tools, bind_dictate
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = Path(os.environ.get("HERDR_APP_HOME", Path.home() / ".config/herdr-app")).resolve()
-PREVIOUS = "594b37e1e2a442a6d0e3c5518509ca0d23b87ec9"
+PREVIOUS = ("594b37e1e2a442a6d0e3c5518509ca0d23b87ec9", "4f050ad35a32c1a90c979758158e8bd6cffaef76")
 MODS = ("workspace-tools", "file-preview", "preview-pane")
 
 
@@ -37,15 +37,20 @@ def update(repo):
         names = git("ls-tree", "-r", "--name-only", rev, *("mods/"+m for m in MODS)).decode().splitlines()
         return {n: git("show", rev+":"+n) for n in names}
 
-    files, old = sources(pin), sources(PREVIOUS)
+    files = sources(pin)
     if not (APP / "mods/reader/renderer/remote-cache.mjs").is_file():
         raise ValueError("Install the base Reader profile first.")
     for name, content in files.items():
         f = APP / name
         if f.is_symlink() or f.parent.is_symlink():
             raise ValueError(f"Check redirected mod path {name}")
-        if f.exists() and f.read_bytes().replace(b"\r\n", b"\n") not in (content, old.get(name)):
-            raise ValueError(f"Preserving local changes in {name}. Review before updating.")
+        if f.exists():
+            installed = f.read_bytes().replace(b"\r\n", b"\n")
+            if installed != content:
+                known = (git("show", rev + ":" + name) for rev in reversed(PREVIOUS)
+                         if git("ls-tree", "--name-only", rev, "--", name).strip())
+                if installed not in known:
+                    raise ValueError(f"Preserving local changes in {name}. Review before updating.")
     layout = "layouts/main-powr.json"
     config = load(APP / layout)
     if add_workspace_tools(config, load(ROOT / "profile/main-powr.json")):
