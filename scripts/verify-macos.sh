@@ -4,9 +4,15 @@ set -euo pipefail
 export HERDR_APP_HOME="$RUNNER_TEMP/herdr-profile"
 export HC_HOME="$RUNNER_TEMP/herdr-core"
 export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+# Synthetic, offline route in the disposable runner profile. No SSH or user keys.
+test "$GITHUB_ACTIONS" = true
+mkdir -p "$HERDR_APP_HOME/data/workspace-tools"
+(set -C; printf '%s\n' '[{"name":"ORIX","on":"fixture","host":"login.invalid"}]' > "$HERDR_APP_HOME/data/workspace-tools/routes.json")
 ./install-macos.sh
 herdr-app status
 reader_pin=$(python3 -c 'import json; print(json.load(open("versions.json"))["sources"]["herdr-reader"]["commit"][:12])')
+node --test --test-name-pattern='Slurm|scheduler|queue totals|configured cluster|routes' \
+  "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/workspace-tools.test.mjs"
 python3 -I "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/transfer-core.py"
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
 python3 "$cli/tests/test_macos_notifications.py"
@@ -66,7 +72,7 @@ assert json.loads((profile/"shared.json").read_text())["powr.modules"]["switchr"
 assert (profile/"mods/md-files/main.js").is_file()
 PY
 python3 - <<'PY'
-import json, os, subprocess
+import json, os, subprocess, time
 from pathlib import Path
 app = Path(os.environ['HERDR_APP_HOME'])
 layout = json.loads((app / 'layouts/main-powr.json').read_text())
@@ -80,8 +86,38 @@ assert nodes['main']['content']['pane']['header']['content']['mod'] == 'preview-
 assert nodes['document-preview']['content'] == {'mod':'file-preview','props':{'docked':True}}
 assert os.access(app / 'mods/file-preview/render-mac', os.X_OK)
 assert nodes['workspace-tools']['content'] == {'mod':'workspace-tools','props':{'sidebar':True}}
+tools = json.loads((app/'mods/workspace-tools/mod.json').read_text())
+jobs = next(p for p in tools['palette'] if p['title'] == 'Slurm Jobs')
+assert 'orix' in jobs['words'].lower().split()
+assert jobs['command'] == 'mod.open' and jobs['args']['name'] == 'workspace-tools'
+assert tools['overlay']['props']['tool'] == 'jobs'
+preview = json.loads((app/'mods/file-preview/mod.json').read_text())
+assert preview['overlay']['layout']['content'] == {'mod':'workspace-tools','props':{'tool':'transfer'}}
 for name in ('transfer.py', 'remote.py', 'voice.py', 'jobs.js', 'link.js', 'setup-voice.sh'):
     assert (app/'mods/workspace-tools'/name).is_file()
 for mod in ['file-preview', 'preview-pane', 'workspace-tools']:
     subprocess.run(['herdr-app','check', app/'mods'/mod],check=True)
+state = json.loads((app/'layouts/.state/main-powr.json').read_text())
+assert state['nodes']['workspace-tools']['size']['px'] > 100, 'Jobs did not expand from the configured route'
+keys = json.loads((app/'keys.json').read_text())
+assert keys['global']['cmd-shift-p'] == 'app.palette'
+def desktop(*args):
+    return json.loads(subprocess.check_output(['herdr-app', *args], timeout=12))
+def check_dialog(command, args, expected):
+    desktop('do', command, json.dumps(args))
+    try:
+        time.sleep(0.5)
+        status = desktop('status')
+        assert expected in status['overlays'] and not status['errors'], status
+    finally:
+        desktop('do','overlay.close')
+desktop('do','layout.hide','--id','sidebar')
+try:
+    check_dialog(keys['global']['cmd-shift-p'], {}, 'frame-palette')
+    check_dialog(jobs['command'], jobs['args'], 'workspace-tools')
+    download = next(p for p in preview['palette'] if p['title'] == 'Download from a machine')
+    check_dialog(download['command'], download['args'], 'layout')
+finally:
+    desktop('do','layout.show','--id','sidebar')
+print("PASS: configured queue, Mac palette, Jobs and Transfers with the sidebar hidden")
 PY

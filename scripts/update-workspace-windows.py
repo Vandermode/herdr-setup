@@ -12,7 +12,12 @@ from workspace_layout import add_workspace_tools, bind_dictate
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = Path(os.environ.get("HERDR_APP_HOME", Path.home() / ".config/herdr-app")).resolve()
-PREVIOUS = ("594b37e1e2a442a6d0e3c5518509ca0d23b87ec9", "4f050ad35a32c1a90c979758158e8bd6cffaef76")
+PREVIOUS = (
+    "594b37e1e2a442a6d0e3c5518509ca0d23b87ec9",
+    "4f050ad35a32c1a90c979758158e8bd6cffaef76",
+    "e1a9df7f31876197216fc8aa92f4028643800fc3",
+    "2c1b4f0d4be9e93e4f096f7634e3b8710bb967ec",
+)
 MODS = ("workspace-tools", "file-preview", "preview-pane")
 
 

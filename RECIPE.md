@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach e1a9df7f31876197216fc8aa92f4028643800fc3
+  git checkout --detach 3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/e1a9df7f31876197216fc8aa92f4028643800fc3)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef)
 
 In the full preset, use **∑ Math** in the focused Codex header for LaTeX in the selection or the current view. Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
 
@@ -89,6 +89,8 @@ For the right-hand document viewer and native link highlighting, see [the previe
 The full profile installs Reader's continuous PDF view, code and log previews and **Jobs**, **Transfers** and **Dictate** below Agents. Cmd-click a source citation such as `train.py:12-17` and check its selection in the same dock used for PDFs. The file handler comes before the download fallback. No separate Viewr installation is needed.
 
 **Jobs** follows connected Slurm machines. For a jump through a workstation, configure a private `data/workspace-tools/routes.json` on this Mac using [Reader's route format](https://github.com/Vandermode/herdr-reader#code-and-workspace-tools). Confirm that the workstation can already log in to the cluster without prompts. Leave keys on that workstation.
+
+With one configured cluster such as ORIX, look for **ORIX Jobs** below **Agents**. It opens the first time and remembers a manual collapse. Choose **Expand** to see the full queue or **Refresh** to check now. With the sidebar hidden, open **Search or run** (Cmd-Shift-P on macOS, Ctrl-Shift-P on Windows), type `orix` or `slurm`, and select **Slurm Jobs**. The queue rechecks when the gateway connects and every minute thereafter.
 
 **Transfers → +** browses a machine and prompts for a local destination. A paused transfer can resume if its source is unchanged. Keep the partial directory beside the destination until completion.
 
