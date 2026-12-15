@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 594b37e1e2a442a6d0e3c5518509ca0d23b87ec9
+  git checkout --detach 4f050ad35a32c1a90c979758158e8bd6cffaef76
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/594b37e1e2a442a6d0e3c5518509ca0d23b87ec9)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/4f050ad35a32c1a90c979758158e8bd6cffaef76)
 
 In the full preset, use **∑ Math** in the focused Codex header for LaTeX in the selection or the current view. Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
 
@@ -83,6 +83,18 @@ In **Agents**, hover over a truncated title to read it in full. Custom pane and 
 The Powr Pack installer sets up Linux browser integration and a systemd user service. This repository uses the revision in `versions.json` with a Mac-specific browser launcher. Browsr gets its own Chrome for Testing profile. Switchr creates a pending `secondary` Codex alias on first setup. Sign in to each local account in the Powr panel. The Linux Claude session-name service and optional Windows Frieren layouts are outside this profile.
 
 For the right-hand document viewer and native link highlighting, see [the preview installation instructions](README.md#right-side-file-previews). The standalone Files command above only connects the Files pane.
+
+### Workspace tools and continuous previews
+
+The full profile installs Reader's continuous PDF view, code and log previews and **Jobs**, **Transfers** and **Dictate** below Agents. Cmd-click a source citation such as `train.py:12-17` and check its selection in the same dock used for PDFs. The file handler comes before the download fallback. No separate Viewr installation is needed.
+
+**Jobs** follows connected Slurm machines. For a jump through a workstation, configure a private `data/workspace-tools/routes.json` on this Mac using [Reader's route format](https://github.com/Vandermode/herdr-reader#code-and-workspace-tools). Confirm that the workstation can already log in to the cluster without prompts. Leave keys on that workstation.
+
+**Transfers → +** browses a machine and prompts for a local destination. A paused transfer can resume if its source is unchanged. Keep the partial directory beside the destination until completion.
+
+For optional offline dictation, run `bash ~/.config/herdr-app/mods/workspace-tools/setup-voice.sh` on this Mac with Homebrew installed. The model download is about 574 MB. Cmd-Shift-M opens the draft when that shortcut was available on installation. Click Record to begin. Copy the reviewed text into the intended agent.
+
+To update an existing Windows main-powr profile with the Reader renderer already installed, run `python scripts/update-workspace-windows.py PATH_TO_READER_CHECKOUT` from this repository. The full Reader checkout must contain the pinned commit and its previous version. This command verifies and backs up the affected files. It preserves unrelated layout and shortcut changes. Ctrl-Shift-M opens Dictate if available. Run the voice setup script from Ubuntu WSL using the mounted Windows path to the mod. The Mac and Windows installs keep their own host configuration and transfer state.
 
 The Mac preset installs the Powr Pack notification listener as a per-user LaunchAgent. It listens for local and connected remote Core sessions reporting `blocked` or a finished turn. Notification Center shows the agent, machine and workspace. Click to return to Herdr and select the original session when Core can identify it. Allow **terminal-notifier** on the first notification. For banners over other applications, choose **Banners** or **Alerts** in **System Settings → Notifications → terminal-notifier** and allow notifications in the current Focus mode. [Notification listener and uninstall instructions](https://github.com/Vandermode/herdr-powrpack#macos-agent-notifications)
 

@@ -68,7 +68,7 @@ import json, os, subprocess
 from pathlib import Path
 app = Path(os.environ['HERDR_APP_HOME'])
 layout = json.loads((app / 'layouts/main-powr.json').read_text())
-assert 'file-preview' in layout['link_handlers']
+assert layout['link_handlers'].index('file-preview') < layout['link_handlers'].index('workspace-tools')
 def walk(node):
     yield node
     for child in node.get('children', []):
@@ -77,6 +77,9 @@ nodes = {n['id']: n for n in walk(layout) if 'id' in n}
 assert nodes['main']['content']['pane']['header']['content']['mod'] == 'preview-pane'
 assert nodes['document-preview']['content'] == {'mod':'file-preview','props':{'docked':True}}
 assert os.access(app / 'mods/file-preview/render-mac', os.X_OK)
-for mod in ['file-preview', 'preview-pane']:
+assert nodes['workspace-tools']['content'] == {'mod':'workspace-tools','props':{'sidebar':True}}
+for name in ('transfer.py', 'remote.py', 'voice.py', 'jobs.js', 'link.js', 'setup-voice.sh'):
+    assert (app/'mods/workspace-tools'/name).is_file()
+for mod in ['file-preview', 'preview-pane', 'workspace-tools']:
     subprocess.run(['herdr-app','check', app/'mods'/mod],check=True)
 PY

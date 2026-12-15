@@ -251,6 +251,19 @@
                 "weight": 1
               },
               "min": 90
+            },
+            {
+              "id": "workspace-tools",
+              "type": "block",
+              "size": {
+                "px": 38
+              },
+              "content": {
+                "mod": "workspace-tools",
+                "props": {
+                  "sidebar": true
+                }
+              }
             }
           ],
           "divider": {
@@ -466,6 +479,7 @@
   ],
   "preview": "mods/sheet-tabs/preview.svg",
   "link_handlers": [
-    "file-preview"
+    "file-preview",
+    "workspace-tools"
   ]
 }

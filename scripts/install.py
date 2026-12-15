@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from workspace_layout import add_workspace_tools, bind_dictate
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path.home()
@@ -165,7 +166,7 @@ def write_json(path, value):
     os.replace(f.name, path)
 
 
-PREVIEW_MODS = ("file-preview", "preview-pane")
+PREVIEW_MODS = ("file-preview", "preview-pane", "workspace-tools")
 OWNED = ("reader", "md-files", "powr", "spacr", "switchr-agents", "switchr-new-menu",
          "switchr-sheet-tabs", "remote-control") + PREVIEW_MODS
 
@@ -309,11 +310,16 @@ def main():
         keys = json_file(APP / "keys.json")
         keys.setdefault("layout:main-powr", {}).setdefault("ctrl-shift-a", "mod.open:switchr-new-menu")
         keys.setdefault("layout:main-powr", {}).setdefault("alt-b", "mod.open:powr")
+        bind_dictate(keys, "cmd-shift-m")
         write_json(APP / "keys.json", keys)
         layout_path = APP / "layouts/main-powr.json"
         layout = json_file(ROOT / "profile/main-powr.json")
         if not layout_path.exists() or not previous or json_file(layout_path) == previous.get("layout"):
             write_json(layout_path, layout)
+        else:
+            custom = json_file(layout_path)
+            if add_workspace_tools(custom, layout):
+                write_json(layout_path, custom)
         for _ in range(15):
             if json.loads(output("herdr-app", "status")).get("layout") == "main-powr":
                 break
