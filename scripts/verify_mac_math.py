@@ -48,9 +48,13 @@ cat <<'END'
   Before the equation
 
   \[
-  H_{n+1}=
-  \mathcal F_{\rm out}(\Delta t)
-  \left[e^{ia_0(b-1)\Delta t}H_n\right]
+  \epsilon(x,y,z)
+  \xrightarrow{\text{encode}}
+  M_\ell
+  \xrightarrow{\text{apply operator}}
+  E_{\ell+1}
+  \xrightarrow{\text{read out}}
+  J_{\rm out}
   \]
 
   After the equation
@@ -64,7 +68,7 @@ exec sleep 90"""
             time.sleep(.2)
         assert desktop("status")["agent"] == terminal
         source = call("hc", "read", "--lines", "50", terminal)
-        assert r"\rm out" in source
+        assert r"\rm out" in source and source.count(r"\xrightarrow") == 3
         snapshots = []
         for enabled in [True, False, True]:
             settings = {"appearance": "light", "terminal_math": enabled, "updates": "off"}

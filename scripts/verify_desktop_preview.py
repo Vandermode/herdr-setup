@@ -62,6 +62,75 @@ class PreviewTests(unittest.TestCase):
             preview.unpack_preview("windows-x86_64", dest, self.package)
         self.assertEqual(list(dest.iterdir()), [])
 
+    def desktop_fixture(self):
+        self.package_fixture()
+        root, menu = self.folder / "Programs", self.folder / "Start"
+        menu.mkdir()
+        app = root / "herdr-app"
+        app.mkdir(parents=True)
+        (app / "herdr-app.exe").write_bytes(b"original")
+        (app / "herdr-app.svg").write_bytes(b"icon")
+        self.specs["windows-x86_64"]["official_files"] = preview.inventory(app)
+        if sys.platform == "win32":
+            preview.update_links(root, menu, """
+$link = $shell.CreateShortcut($app)
+$link.TargetPath = $official
+$link.Save()
+""")
+        return root, menu
+
+    @unittest.skipUnless(sys.platform == "win32", "Requires Windows shortcuts")
+    def test_migrate_shortcut_only_install_and_revert_standard_executable(self):
+        root, menu = self.desktop_fixture()
+        preview.windows(root, menu, self.package, True)
+        stock = self.specs["windows-x86_64"]["official_files"]
+        for _ in range(2):
+            preview.windows(root, menu, self.package, False, install_default=True)
+            self.assertEqual(preview.inventory(root / "Herdr Official"), stock)
+            self.assertEqual((root / "herdr-app/herdr-app.exe").read_bytes(), b"fixture")
+            preview.update_links(root, menu, """
+if ($shell.CreateShortcut($app).TargetPath -ne $official) { throw "Not the standard EXE" }
+if ($shell.CreateShortcut($backup).TargetPath -ne $savedExe) { throw "Missing original" }
+if (!(Test-HerdrPreviewTarget ($shell.CreateShortcut($alternate)))) { throw "Missing preview" }
+""")
+        for _ in range(2):
+            preview.restore(root, menu)
+            self.assertEqual(preview.inventory(root / "herdr-app"), stock)
+            self.assertEqual(preview.inventory(root / "Herdr Official"), stock)
+
+    def test_swap_failure_preserves_current_directory_and_user_files(self):
+        root, menu = self.desktop_fixture()
+        dest = root / "Herdr Preview" / preview.REVISION[:12]
+        dest.mkdir(parents=True)
+        preview.unpack_preview("windows-x86_64", dest, self.package)
+        stock = preview.inventory(root / "herdr-app")
+        verified = preview.inventory(dest)
+        with patch.object(preview, "update_links", side_effect=[None, OSError("Link is locked")]):
+            with self.assertRaisesRegex(OSError, "locked"):
+                preview.set_default(root, menu, verified)
+        self.assertEqual(preview.inventory(root / "herdr-app"), stock)
+        self.assertFalse((root / "Herdr Official").exists())
+        (dest / "herdr-app.exe").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "after verification"):
+            preview.set_default(root, menu, verified)
+        (root / "herdr-app/notes").write_text("user")
+        with self.assertRaisesRegex(ValueError, "Preserving"):
+            preview.set_default(root, menu, verified)
+        self.assertEqual((root / "herdr-app/notes").read_text(), "user")
+
+    def test_unsupported_installs_and_pending_updates_are_left_untouched(self):
+        root, menu = self.desktop_fixture()
+        active = root / "herdr-app/herdr-app.exe"
+        active.write_bytes(b"modified")
+        with self.assertRaisesRegex(ValueError, "Preserving"):
+            preview.set_default(root, menu)
+        (root / "herdr-app.new").mkdir()
+        with self.assertRaisesRegex(ValueError, "pending"):
+            preview.set_default(root, menu)
+        self.assertEqual(active.read_bytes(), b"modified")
+        with self.assertRaisesRegex(ValueError, "redirected"):
+            preview.plain_child(root, "../outside")
+
     @unittest.skipUnless(sys.platform == "win32", "Requires Windows shortcuts")
     def test_install_repeat_restore_and_preserve_local_changes(self):
         self.package_fixture()

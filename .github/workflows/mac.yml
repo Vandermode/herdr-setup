@@ -1,14 +1,23 @@
-name: Verify Mac installation
+name: Verify desktop installation
 on: [push, workflow_dispatch]
 permissions:
   actions: read
   contents: read
 jobs:
+  windows-launchers:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the normal EXE, shortcuts, reinstallation and rollback in scratch folders
+        run: python -B scripts/verify_desktop_preview.py -v
   desktop:
     runs-on: macos-15
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Install, exercise and repeat on Apple silicon
