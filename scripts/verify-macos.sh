@@ -6,6 +6,7 @@ export HC_HOME="$RUNNER_TEMP/herdr-core"
 export PATH="$HOME/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 # Synthetic, offline route in the disposable runner profile. No SSH or user keys.
 test "$GITHUB_ACTIONS" = true
+python3 -B scripts/verify_desktop_preview.py
 mkdir -p "$HERDR_APP_HOME/data/workspace-tools"
 (set -C; printf '%s\n' '[{"name":"ORIX","on":"fixture","host":"login.invalid"}]' > "$HERDR_APP_HOME/data/workspace-tools/routes.json")
 ./install-macos.sh
@@ -13,6 +14,7 @@ herdr-app status
 reader_pin=$(python3 -c 'import json; print(json.load(open("versions.json"))["sources"]["herdr-reader"]["commit"][:12])')
 node --test --test-name-pattern='Slurm|scheduler|queue totals|configured cluster|routes' \
   "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/workspace-tools.test.mjs"
+node --test "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/preview-clicks.test.mjs"
 python3 -I "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/transfer-core.py"
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
 python3 "$cli/tests/test_macos_notifications.py"

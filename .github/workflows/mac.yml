@@ -1,6 +1,7 @@
 name: Verify Mac installation
 on: [push, workflow_dispatch]
 permissions:
+  actions: read
   contents: read
 jobs:
   desktop:
@@ -12,3 +13,9 @@ jobs:
           persist-credentials: false
       - name: Install, exercise and repeat on Apple silicon
         run: bash scripts/verify-macos.sh
+      - name: Verify Codex math in a separate preview profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          python3 -B scripts/verify_mac_math.py

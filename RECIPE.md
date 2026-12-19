@@ -60,15 +60,28 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef
+  git checkout --detach ce206f3935eeb3c0412888168395e51d1b560240
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/ce206f3935eeb3c0412888168395e51d1b560240)
 
-In the full preset, use **∑ Math** in the focused Codex header for LaTeX in the selection or the current view. Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
+Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
+
+### Equations in Codex terminals
+
+Use the [pinned desktop preview](https://github.com/Vandermode/herdr-app/commit/ebb41e955ef3464191c630d2b7cb53344c4d940c) with the Reader revision above. The prebuilt packages come from [the paired Windows and Mac build](https://github.com/Vandermode/herdr-app/actions/runs/50474566694). The installer checks their archive hashes and source revision. GitHub CLI must be signed in to download artifacts.
+
+- On **Apple silicon**, run `./install-macos.sh --preview`. To reuse a saved ZIP, run `./install-macos.sh --preview-archive /path/to/macos-aarch64.zip`. You can also use `./install-macos.sh --build-preview` with Rust 1.95.0 and Zig 0.16.0 once the artifact expires. Quit Herdr and open **Herdr Preview**. Open the original **Herdr.app** to switch back.
+- On **Windows x64** with an existing main-powr profile, first run `python scripts/update-workspace-windows.py PATH_TO_READER_CHECKOUT`. Then run `python scripts/desktop_preview.py --use-for-herdr`. The installer saves your original Start menu shortcut as **Herdr Official**. Omit the flag to add only **Herdr Preview**. To restore the original launcher, run `python scripts/desktop_preview.py --restore`. Pass `--archive PATH_TO_ZIP` when installing to reuse a saved copy of this exact build.
+
+The two builds use the same profile and Core. Quit the active window before switching builds. The preview does not auto-update from the official feed.
+
+Complete display equations between `\[ … \]` or `$$ … $$` render in their original rows in local and remote Codex panes. **∑ Source** shows the TeX in all Codex panes. **∑ Render** turns typesetting back on. Selection and search reveal the original rows. Copying and `hc read` preserve the source. Partial, unsupported or oversized expressions stay as text.
+
+Set `"terminal_math": false` in the desktop's `settings.json` to disable native math. The stock desktop provides **∑ Preview** for explicit Reader dock previews. No server changes are needed.
 
 For work performed on the Mac itself, install the local agent CLIs you use and sign in on the Mac. To use GitHub from local projects, install GitHub CLI, check `gh auth status`, sign in with `gh auth login --hostname github.com --git-protocol https --web` if needed, and run `gh auth setup-git --hostname github.com`. Verify the selected identity with `gh api user --jq .login`. The Windows credential bridge, WSL distro setting and Wayland clipboard package apply only to the old machine. [GitHub CLI sign-in](https://cli.github.com/manual/gh_auth_login)
 

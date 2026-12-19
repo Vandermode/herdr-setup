@@ -28,12 +28,16 @@ The Apple silicon installer includes the Reader preview mods and compiles the lo
 
 **Open locally** opens local originals or independent copies of remote files (up to 100 MiB) with the default Mac application. Local edits to copies do not sync back. Remote PDF previews require Python 3 and Poppler (pdfinfo and pdftoppm) on the host. See [Reader](https://github.com/Vandermode/herdr-reader) for supported formats.
 
-For native hover highlighting, install Rust 1.95.0 and Zig 0.16.0 and run the following in this checkout.
+## Native terminal math and link highlighting
+
+With **Herdr Preview**, Codex display equations appear in place between the surrounding paragraphs. Use **∑ Source** to see the original TeX or **∑ Render** to show the equations again. [Preview setup and rollback](RECIPE.md#equations-in-codex-terminals) covers Windows and macOS.
+
+On Apple silicon, run `./install-macos.sh --preview` to use the pinned GitHub Actions build. This requires a signed-in GitHub CLI and an unexpired artifact. The installer verifies its SHA-256 and source revision. To build locally after the artifact expires, install Rust 1.95.0 and Zig 0.16.0 and run the following in this checkout.
 
 ```sh
 ./install-macos.sh --build-preview
 ```
 
-Quit Herdr and open **Herdr Preview** from the user Applications folder. The [pinned desktop fork](https://github.com/Vandermode/herdr-app/tree/feature/link-hover) shares your existing core and configuration. It is locally signed and does not install official desktop updates. The original Herdr.app stays available. Without the build option, the profile uses the existing desktop or installs official 0.1.21 on a fresh Mac. Upgrade older desktops to at least 0.1.21 before using terminal link handlers.
+Quit Herdr and open **Herdr Preview** from the user Applications folder. The [pinned desktop fork](https://github.com/Vandermode/herdr-app/commit/ebb41e955ef3464191c630d2b7cb53344c4d940c) shares your existing core and configuration. It is locally signed and does not install official desktop updates. The original Herdr.app stays available. Without a preview option, the profile uses the existing desktop or installs official 0.1.21 on a fresh Mac. Upgrade older desktops to at least 0.1.21 before using terminal link handlers.
 
 The [100 MiB upload fork](https://github.com/Vandermode/herdr-core/tree/feature/stream-100mib) is maintained separately. This installer preserves an existing hc installation and uses the official package when hc is absent.

@@ -17,6 +17,8 @@ PREVIOUS = (
     "4f050ad35a32c1a90c979758158e8bd6cffaef76",
     "e1a9df7f31876197216fc8aa92f4028643800fc3",
     "2c1b4f0d4be9e93e4f096f7634e3b8710bb967ec",
+    "3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef",
+    "ba27c28e291d9217477cae9829037314d839d3f2",
 )
 MODS = ("workspace-tools", "file-preview", "preview-pane")
 

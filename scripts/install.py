@@ -267,8 +267,13 @@ def assemble(stage, reader, powr, browser):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--build-preview", action="store_true",
-                        help="Build Herdr Preview beside Herdr.app with Rust and Zig")
+    preview = parser.add_mutually_exclusive_group()
+    preview.add_argument("--build-preview", action="store_true",
+                         help="Build Herdr Preview beside Herdr.app with Rust and Zig")
+    preview.add_argument("--preview", action="store_true",
+                         help="Install the verified Apple silicon preview from GitHub Actions")
+    preview.add_argument("--preview-archive", type=Path,
+                         help="Use a saved copy of the same Apple silicon artifact ZIP")
     args = parser.parse_args()
     if sys.platform != "darwin" or os.uname().machine != "arm64":
         raise SystemExit("Requires an Apple silicon Mac.")
@@ -335,6 +340,13 @@ def main():
         write_json(receipt, {"settings": defaults, "layout": layout})
         if args.build_preview:
             run(checkout("herdr-app") / "scripts/install-preview-macos")
+        if args.preview or args.preview_archive:
+            from desktop_preview import unpack_preview
+            with tempfile.TemporaryDirectory(dir=STORE) as tmp:
+                binary = unpack_preview("macos-aarch64", Path(tmp), args.preview_archive)
+                run(checkout("herdr-app") / "scripts/install-preview-macos", "--binary", binary)
+        if args.build_preview or args.preview or args.preview_archive:
+            print("Quit Herdr and open Herdr Preview to use native equations in Codex.")
         print("Installed main-powr. Open Powr Pack for accounts or Open Remote Workspace to pair.")
 
 if __name__ == "__main__":

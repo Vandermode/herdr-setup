@@ -2,7 +2,7 @@
   "sources": {
     "herdr-reader": {
       "url": "https://github.com/Vandermode/herdr-reader.git",
-      "commit": "3beed35b000d3eff36abfc1b3c2b81e4d7ab6fef"
+      "commit": "ce206f3935eeb3c0412888168395e51d1b560240"
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",
@@ -10,7 +10,20 @@
     },
     "herdr-app": {
       "url": "https://github.com/Vandermode/herdr-app.git",
-      "commit": "eb54c3f91504bec7d729e18a632a342243dbe898"
+      "commit": "ebb41e955ef3464191c630d2b7cb53344c4d940c"
+    }
+  },
+  "desktop_preview": {
+    "run": 50474566694,
+    "windows-x86_64": {
+      "artifact": 17305840468,
+      "sha256": "aa28208f819fd263cef4c9c64a30de828f39cd8c9439ed8f33ea2b132a30078a",
+      "expires_at": "2027-03-19T10:09:29Z"
+    },
+    "macos-aarch64": {
+      "artifact": 17304843745,
+      "sha256": "3f8787218ffc88842c9ac94dd45b9c801ab997858509063b969e8571f7a8ad6c",
+      "expires_at": "2027-03-19T10:09:29Z"
     }
   },
   "packages": {
