@@ -98,6 +98,25 @@ if (!(Test-HerdrPreviewTarget ($shell.CreateShortcut($alternate)))) { throw "Mis
             self.assertEqual(preview.inventory(root / "herdr-app"), stock)
             self.assertEqual(preview.inventory(root / "Herdr Official"), stock)
 
+    @unittest.skipUnless(sys.platform == "win32", "Requires Windows shortcuts")
+    def test_short_profile_path_matches_long_shortcut_targets(self):
+        import ctypes
+
+        folder = self.folder / "Herdr profile with spaces"
+        folder.mkdir()
+        buf = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetShortPathNameW(str(folder), buf, len(buf))
+        self.assertTrue(0 < length < len(buf))
+        if Path(buf.value).name == folder.name:
+            self.skipTest("8.3 file names are disabled on this volume")
+        self.folder = Path(buf.value)
+        root, menu = self.desktop_fixture()
+        preview.windows(root, menu, self.package, True)
+        preview.windows(root, menu, self.package, False, install_default=True)
+        self.assertEqual((folder / "Programs/herdr-app/herdr-app.exe").read_bytes(), b"fixture")
+        preview.restore(root, menu)
+        self.assertEqual((folder / "Programs/herdr-app/herdr-app.exe").read_bytes(), b"original")
+
     def test_swap_failure_preserves_current_directory_and_user_files(self):
         root, menu = self.desktop_fixture()
         dest = root / "Herdr Preview" / preview.REVISION[:12]

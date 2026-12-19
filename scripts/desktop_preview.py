@@ -109,6 +109,11 @@ def update_links(root, menu, script, binary="", use_for_herdr=False):
     for name in ("Herdr.lnk", "Herdr Official.lnk", "Herdr Preview.lnk"):
         if (menu / name).is_symlink():
             raise ValueError(f"Preserving redirected shortcut {name}")
+    # WScript.Shell reads back expanded targets even if TEMP or the profile
+    # uses an 8.3 alias. Compare against the same spelling of the trusted paths.
+    root = root.resolve(strict=True)
+    menu = menu.resolve(strict=True)
+    binary = Path(binary).resolve(strict=True) if binary else ""
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     subprocess.run([powershell, "-NoProfile", "-NonInteractive", "-Command", LINK_PATHS + script], check=True,
                    env=dict(os.environ, HERDR_PREVIEW_ROOT=str(root), HERDR_PREVIEW_MENU=str(menu),
