@@ -14,10 +14,14 @@ def verify(binary, folder):
     profile.mkdir()
     (profile / "settings.json").write_text(json.dumps({"appearance": "light", "updates": "off"}))
     (profile / "shared.json").write_text(json.dumps({"layout": "main", "frame.welcomed": "main"}))
-    env = dict(os.environ, HERDR_APP_HOME=str(profile), HC_SESSION="test-codex-math",
+    # Without XDG_RUNTIME_DIR, Core repeats the session name inside the
+    # state directory. A macOS holder socket has only 103 bytes for its path.
+    env = dict(os.environ, HERDR_APP_HOME=str(profile), HC_SESSION="test-m",
+               XDG_RUNTIME_DIR=str(folder),
                XDG_STATE_HOME=str(folder / "state"), XDG_CONFIG_HOME=str(folder / "config"),
                HERDR_APP_NO_UPDATE="1", HERDR_APP_NO_SOUND="1")
     env.pop("HC_SOCKET", None)
+    assert len(os.fsencode(folder / "herdr-core/test-m.holder.01234567.sock")) <= 103
 
     def call(*args, timeout=15):
         return subprocess.check_output(args, env=env, timeout=timeout, text=True)
@@ -27,13 +31,17 @@ def verify(binary, folder):
         assert not result.get("error") and not result.get("errors"), result
         return result
 
+    run("hc", "server", "start", env=env, timeout=15)
     proc = subprocess.Popen([binary], env=env)
     try:
         for _ in range(100):
-            if (profile / "herdr-app.sock").exists():
+            if ((profile / "herdr-app.sock").exists() and
+                    subprocess.run([binary, "status"], env=env, capture_output=True, timeout=8).returncode == 0):
                 break
             assert proc.poll() is None
             time.sleep(.2)
+        else:
+            raise RuntimeError("The isolated desktop did not become ready")
         assert not desktop("status").get("space")
         sample = r"""printf '\033[?1049h\033[2J\033[H\033]7501;state=idle:app=codex\007'
 cat <<'END'
@@ -92,8 +100,9 @@ precondition(toggled > 80 && restored * 3 < toggled)
     finally:
         try:
             if proc.poll() is None:
-                desktop("do", "app.quit")
-                proc.wait(timeout=10)
+                stopped = subprocess.run([binary, "do", "app.quit"], env=env, timeout=10)
+                if stopped.returncode == 0:
+                    proc.wait(timeout=10)
         finally:
             if proc.poll() is None:
                 proc.terminate()
