@@ -1,6 +1,6 @@
 # Herdr on a new Mac
 
-Use this recipe to open an existing shared workspace from a Mac, work in local projects and restore the Reader-enhanced Files pane. Each section can be installed independently. The reference desktop on 2026-12-16 ran Herdr 0.1.21 and herdr-core 0.1.23.
+Use this recipe to open an existing shared workspace from a Mac, work in local projects and restore the Reader-enhanced Files pane. Each section can be installed independently. The reference desktop on 2026-12-20 ran Herdr 0.1.21 and herdr-core 0.1.23.
 
 For the complete preset on an Apple silicon Mac, clone this repository and run `./install-macos.sh` from its root. The script installs the desktop, controller, local CLIs, the Powr account menu, Mac browser integration and Reader. It activates the checked-in personal layout. The individual installation steps below are useful if only one component is wanted.
 
@@ -92,6 +92,8 @@ The **+** menu shows **Grok** when the active workspace has the Grok CLI install
 The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
 
 In **Agents**, hover over a truncated title to read it in full. Custom pane and single-agent tab names take priority. Switchr shows live Codex and Claude titles beside the folder and keeps the account badge on the right. Remote Antigravity titles require the foreground CLI's open conversation lock and local title index. Without a reliable match the row uses the app name.
+
+To involve another agent, right-click the agent you want to reach in **Agents** and choose **Copy Collaboration Prompt**. Paste into the coordinating agent and add your instructions after `[My request]`. For example, “Have the selected agent write a new HTML report. Use the existing report as reference only. Check the new file and give me its path.” You can also ask for a read-only review, divide the work between the agents or just relay a message. Copying the prompt sends nothing.
 
 The Mac installer updates the desktop. For remote sessions, also update [Switchr on the Linux host](https://github.com/Vandermode/herdr-powrpack#switchr) to the Powr Pack revision in [versions.json](versions.json). When you run `codex resume <thread-uuid>` in a plain Linux shell, Switchr checks the live thread lock and the Codex server's control socket before showing the account badge, live title and available subagents. If the account cannot be verified, the badge stays blank. A recovered badge does not enable account switching.
 

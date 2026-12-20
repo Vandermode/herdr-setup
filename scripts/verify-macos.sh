@@ -17,6 +17,8 @@ node --test --test-name-pattern='Slurm|scheduler|queue totals|configured cluster
 node --test "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/preview-clicks.test.mjs"
 python3 -I "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/transfer-core.py"
 cli="$HOME/.local/share/herdr-setup/powr/$(git rev-parse --short=12 HEAD)"
+cmp "$cli/mods/powr/switchr-machine.js" "$HERDR_APP_HOME/mods/powr/switchr-machine.js"
+node --test "$cli/tests/switchr-machine.test.mjs" "$cli/tests/agent-copy-menu.test.mjs"
 python3 "$cli/tests/test_macos_notifications.py"
 python3 scripts/verify_mac_notifications.py
 python3 scripts/verify_tab_move.py
