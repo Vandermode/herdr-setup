@@ -89,6 +89,10 @@ For work performed on the Mac itself, install the local agent CLIs you use and s
 
 The **+** menu shows **Grok** when the active workspace has the Grok CLI installed. The Mac installer supplies the official Grok Build executable on a fresh Mac. Complete its own sign-in on each machine where you use it.
 
+For optional [persistent remote sessions](https://github.com/Vandermode/herdr-powrpack/blob/2a22497118bad8d07002afb1ce57dcc654a9a2ec/README.md#persistent-sessions-on-a-remote-linux-machine), update the desktop Switchr menu and install remote Switchr. On the Linux machine, run `python3 -I scripts/herdr-safe.py install` from the pinned Powr Pack checkout. Use an existing default tmux server in an independent SSH login scope. If no server is running, create one from a separate SSH login with `tmux new -d -s anchor`. Confirm `~/.local/bin/herdr-safe list` succeeds.
+
+In a remote space, use **+ → T** and the agent digit or **0** for a shell. Detach with **Ctrl+B**, then **D**. **+ → T → R** resumes the most recently active detached task. **M** in this menu starts or reconnects the optional pressure monitor. Press **Ctrl+C** inside the monitor to stop it. Installation leaves monitoring off. These sessions depend on the tmux server and may lack native agent status and completion alerts.
+
 The reference machine used **main-powr**, with Browsr, Spacr and Switchr enabled, **Priority** ordering in Agents and Reader attached to Files. Its zoom was 120%. Frieren Journey and Frieren Pixel were installed as optional layouts.
 
 In **Agents**, hover over a truncated title to read it in full. Custom pane and single-agent tab names take priority. Switchr shows live Codex and Claude titles beside the folder and keeps the account badge on the right. Remote Antigravity titles require the foreground CLI's open conversation lock and local title index. Without a reliable match the row uses the app name.
