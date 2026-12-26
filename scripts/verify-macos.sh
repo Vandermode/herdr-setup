@@ -57,7 +57,9 @@ profile=Path(os.environ["HERDR_APP_HOME"])
 p=profile/"settings.json"
 settings=json.loads(p.read_text())
 assert settings["zoom"]==1.2
+assert settings["minimum_contrast"]==4.5
 settings["font_ligatures"]=True
+settings["minimum_contrast"]=3.0
 p.write_text(json.dumps(settings))
 PY
 python3 "$cli/switchr.py" add codex custom
@@ -72,6 +74,7 @@ assert status["layout"]=="main-powr",status
 assert not status.get("errors"),status["errors"]
 assert json.loads((profile/"settings.json").read_text())["zoom"]==1.2
 assert json.loads((profile/"settings.json").read_text())["font_ligatures"] is True
+assert json.loads((profile/"settings.json").read_text())["minimum_contrast"]==3.0
 assert json.loads((profile/"shared.json").read_text())["powr.modules"]["switchr"]
 assert (profile/"mods/md-files/main.js").is_file()
 PY
