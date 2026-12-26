@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from workspace_layout import add_workspace_tools, bind_dictate
+from workspace_layout import add_workspace_tools, bind_dictate, nodes
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path.home()
@@ -316,7 +316,6 @@ def main():
         keys.setdefault("layout:main-powr", {}).setdefault("ctrl-shift-a", "mod.open:switchr-new-menu")
         keys.setdefault("layout:main-powr", {}).setdefault("alt-b", "mod.open:powr")
         bind_dictate(keys, "cmd-shift-m")
-        write_json(APP / "keys.json", keys)
         layout_path = APP / "layouts/main-powr.json"
         layout = json_file(ROOT / "profile/main-powr.json")
         if not layout_path.exists() or not previous or json_file(layout_path) == previous.get("layout"):
@@ -325,6 +324,14 @@ def main():
             custom = json_file(layout_path)
             if add_workspace_tools(custom, layout):
                 write_json(layout_path, custom)
+        # assemble() staged the menu with its own keys.json. Apply the same
+        # mapping to the installed layout only if the sheet is still present.
+        if any((node.get("content") or {}).get("mod") == "switchr-sheet-tabs"
+               for node in nodes(json_file(layout_path))):
+            sys.path.insert(0, str(powr))
+            from menu_install import bind_tab_close
+            bind_tab_close(keys, "main-powr")
+        write_json(APP / "keys.json", keys)
         for _ in range(15):
             if json.loads(output("herdr-app", "status")).get("layout") == "main-powr":
                 break
