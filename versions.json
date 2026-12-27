@@ -2,7 +2,7 @@
   "sources": {
     "herdr-reader": {
       "url": "https://github.com/Vandermode/herdr-reader.git",
-      "commit": "ce206f3935eeb3c0412888168395e51d1b560240"
+      "commit": "6f133d36b26741b295c50be3260b77e5e11b163b"
     },
     "herdr-powrpack": {
       "url": "https://github.com/Vandermode/herdr-powrpack.git",

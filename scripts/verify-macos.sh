@@ -12,7 +12,7 @@ mkdir -p "$HERDR_APP_HOME/data/workspace-tools"
 ./install-macos.sh
 herdr-app status
 reader_pin=$(python3 -c 'import json; print(json.load(open("versions.json"))["sources"]["herdr-reader"]["commit"][:12])')
-node --test --test-name-pattern='Slurm|scheduler|queue totals|configured cluster|routes' \
+node --test --test-name-pattern='Slurm|scheduler|queue totals|configured cluster|routes|cluster tabs|local SSH' \
   "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/workspace-tools.test.mjs"
 node --test "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/preview-clicks.test.mjs"
 python3 -I "$HOME/.local/share/herdr-setup/src/herdr-reader-$reader_pin/tests/transfer-core.py"
