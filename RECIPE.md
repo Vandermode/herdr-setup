@@ -60,13 +60,13 @@ Open the Herdr layout in which you want the Files pane. Install Git, Python 3, N
   cd "$HOME/Projects"
   git clone https://github.com/Vandermode/herdr-reader.git
   cd herdr-reader
-  git checkout --detach 6f133d36b26741b295c50be3260b77e5e11b163b
+  git checkout --detach c1d04b4cd5c49b7d78613de30702eab69ba89ce4
   ./scripts/install.sh --files
   herdr-app check "${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/md-files"
 )
 ```
 
-Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/6f133d36b26741b295c50be3260b77e5e11b163b)
+Open a local project, click a Markdown file in **Files**, return with **← Files**, then try **Reveal in Finder** on a local file. If you later activate a different layout, rerun `./scripts/install.sh --files` from the existing pinned checkout with that layout active. [Reader fork](https://github.com/Vandermode/herdr-reader/tree/c1d04b4cd5c49b7d78613de30702eab69ba89ce4)
 
 Reader renders display equations in Markdown automatically. Unchanged remote PDF pages, images on GNU stat hosts and originals opened with **Open locally** can be reused after a version check. **Reload** requests a fresh preview.
 
@@ -129,7 +129,7 @@ The full profile installs Reader's continuous PDF view, code and log previews an
 2. Store [Reader's route file](https://github.com/Vandermode/herdr-reader#code-and-workspace-tools) at `~/.config/herdr-app/data/workspace-tools/routes.json` on the Mac. With a custom profile, use `$HERDR_APP_HOME/data/workspace-tools/routes.json`. If you already use the same gateway from Windows, you can privately transfer just that file from `%USERPROFILE%\.config\herdr-app\data\workspace-tools\routes.json`. Merge entries if the Mac already has routes.
 3. Give each cluster a unique name. The optional `key` path belongs to the workstation. To try the local Core's SSH configuration first, add `"preferLocalSSH": true` to that route. Keep this private file and all keys out of Git. Select **Refresh** to reload the routes.
 
-With a single cluster, look for **ORIX Jobs** or your cluster's name below **Agents**. With multiple clusters, select a tab such as **ORIX** or **IBEX**. Each tab has its own count, queue, recent completions and resource details. Click the selected tab to collapse it. Herdr remembers the sidebar selection. **Expand** opens the selected queue, and **Refresh** checks that cluster. All clusters refresh every minute and when the connection changes.
+With a single cluster, look for **ORIX Jobs** or your cluster's name below **Agents**. With multiple clusters, select a tab such as **ORIX** or **IBEX**. Each tab has its own count, queue, recent completions and resource details. Click the selected tab to collapse it. Herdr remembers the tab and keeps the height you set by dragging the panel edge. **Expand** opens the selected queue, and **Refresh** checks that cluster. All clusters refresh every minute and when the connection changes.
 
 Each job shows its GPU count and model when available, CPUs and system RAM. **Req.** identifies pending requests. Hover over a row for the full device name. With the sidebar hidden, open **Search or run** (Cmd-Shift-P on macOS, Ctrl-Shift-P on Windows), type `slurm`, and select **Slurm Jobs**.
 
