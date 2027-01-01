@@ -72,12 +72,14 @@ Reader renders display equations in Markdown automatically. Unchanged remote PDF
 
 ### Equations in Codex terminals
 
-Use the [pinned desktop preview](https://github.com/Vandermode/herdr-app/commit/31a141573f264c7d2b8c22e18cec43e38f301c94) with the Reader revision above. The prebuilt packages come from [the paired Windows and Mac build](https://github.com/Vandermode/herdr-app/actions/runs/50480224437). The installer checks their archive hashes and source revision. GitHub CLI must be signed in to download artifacts.
+Use the [pinned desktop preview](https://github.com/Vandermode/herdr-app/commit/46a478fa549269d5ea978628d31c0eb45776ad80) with the Reader revision above. The prebuilt packages come from [the paired Windows and Mac build](https://github.com/Vandermode/herdr-app/actions/runs/53185869236). The installer checks their archive hashes and source revision. GitHub CLI must be signed in to download artifacts.
 
 - On **Apple silicon**, run `./install-macos.sh --preview`. To reuse a saved ZIP, run `./install-macos.sh --preview-archive /path/to/macos-aarch64.zip`. You can also use `./install-macos.sh --build-preview` with Rust 1.95.0 and Zig 0.16.0 once the artifact expires. Quit Herdr and open **Herdr Preview**. Open the original **Herdr.app** to switch back.
 - On **Windows x64** with an existing main-powr profile, first run `python scripts/update-workspace-windows.py PATH_TO_READER_CHECKOUT`. Then run `python scripts/desktop_preview.py --install-default`. The installer recognizes the pinned official 0.1.21 files or a previously installed preview. It preserves the original under **Herdr Official** and updates both **Herdr** and the normal `herdr-app.exe` path. To restore that path, run `python scripts/desktop_preview.py --restore`. Omit the install flag to add only **Herdr Preview**. Pass `--archive PATH_TO_ZIP` to use a saved copy of this exact build.
 
 Both builds share a profile and Core. Fully quit any running Herdr process before opening the new build. On Windows, open **Herdr** after the default install. Windows may combine Start menu shortcuts that share a target. The older `--use-for-herdr` option only changes a shortcut and leaves direct EXE launches untouched. Use `--install-default` to migrate. The preview does not auto-update from the official feed.
+
+Drag the divider between a terminal and the Reader preview. The preview follows the pointer while the terminal continues to show live output at its original width. Release the divider to fit the text to the new width. This also works with remote tmux sessions, including Codex and Antigravity.
 
 Complete display equations between `\[ … \]` or `$$ … $$` render in their original rows in local and remote Codex panes, including labeled arrows such as `A \xrightarrow{\text{encode}} B`. **∑ Source** shows the TeX in all Codex panes. **∑ Render** turns typesetting back on. Selection and search reveal the original rows. Copying and `hc read` preserve the source. Partial, unsupported or oversized expressions stay as text.
 

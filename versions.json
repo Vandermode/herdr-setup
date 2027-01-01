@@ -10,15 +10,15 @@
     },
     "herdr-app": {
       "url": "https://github.com/Vandermode/herdr-app.git",
-      "commit": "31a141573f264c7d2b8c22e18cec43e38f301c94"
+      "commit": "46a478fa549269d5ea978628d31c0eb45776ad80"
     }
   },
   "desktop_preview": {
-    "run": 50480224437,
+    "run": 53185869236,
     "windows-x86_64": {
-      "artifact": 17306954079,
-      "sha256": "9fa2bb0b822738fbc090f4bf0b8403af3061cbb9aaf47a33e79746bb23e4583c",
-      "expires_at": "2027-03-19T11:11:07Z",
+      "artifact": 18421641296,
+      "sha256": "6884182536c6e30a1f6042b8d0781cc431497cec18fa2568f8adf909159ad042",
+      "expires_at": "2027-04-01T19:11:22Z",
       "official_files": {
         "herdr-app.exe": "28021678d9dd023ff0ff86886cebb1b723722ba0a91eb3a7d48e4af9b34d02b7",
         "herdr-app.svg": "72720fd821456ab7a5927c30b12cd11ca1bffc8d58365279fa78617928e36012",
@@ -27,9 +27,9 @@
       }
     },
     "macos-aarch64": {
-      "artifact": 17307660825,
-      "sha256": "706c3fedc32f856479cb7bc9e5a69976bb6f50c4bc45e979227db3f9c9e931f4",
-      "expires_at": "2027-03-19T11:11:07Z"
+      "artifact": 18420986660,
+      "sha256": "40f5da67791888f1f953404c18acaa77679f683a4638875eff41c7b2a83d3c86",
+      "expires_at": "2027-04-01T19:11:22Z"
     }
   },
   "packages": {

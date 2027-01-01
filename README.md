@@ -40,6 +40,6 @@ On Apple silicon, run `./install-macos.sh --preview` to use the pinned GitHub Ac
 ./install-macos.sh --build-preview
 ```
 
-Quit Herdr and open **Herdr Preview** from the user Applications folder. The [pinned desktop fork](https://github.com/Vandermode/herdr-app/commit/31a141573f264c7d2b8c22e18cec43e38f301c94) shares your existing core and configuration. It is locally signed and does not install official desktop updates. The original Herdr.app stays available. Without a preview option, the profile uses the existing desktop or installs official 0.1.21 on a fresh Mac. Upgrade older desktops to at least 0.1.21 before using terminal link handlers.
+Quit Herdr and open **Herdr Preview** from the user Applications folder. The [pinned desktop fork](https://github.com/Vandermode/herdr-app/commit/46a478fa549269d5ea978628d31c0eb45776ad80) shares your existing core and configuration. It is locally signed and does not install official desktop updates. The original Herdr.app stays available. Without a preview option, the profile uses the existing desktop or installs official 0.1.21 on a fresh Mac. Upgrade older desktops to at least 0.1.21 before using terminal link handlers.
 
 The [100 MiB upload fork](https://github.com/Vandermode/herdr-core/tree/feature/stream-100mib) is maintained separately. This installer preserves an existing hc installation and uses the official package when hc is absent.
