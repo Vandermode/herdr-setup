@@ -168,7 +168,7 @@ def write_json(path, value):
 
 PREVIEW_MODS = ("file-preview", "preview-pane", "workspace-tools")
 OWNED = ("reader", "md-files", "powr", "spacr", "switchr-agents", "switchr-new-menu",
-         "switchr-sheet-tabs", "remote-control") + PREVIEW_MODS
+         "switchr-sheet-tabs", "switchr-resume", "remote-control") + PREVIEW_MODS
 
 
 def matching_preview(source, target):
@@ -314,6 +314,9 @@ def main():
         write_json(APP / "settings.json", settings)
         keys = json_file(APP / "keys.json")
         keys.setdefault("layout:main-powr", {}).setdefault("ctrl-shift-a", "mod.open:switchr-new-menu")
+        sys.path.insert(0, str(powr))
+        from menu_install import bind_resume
+        bind_resume(keys, "main-powr")
         keys.setdefault("layout:main-powr", {}).setdefault("alt-b", "mod.open:powr")
         bind_dictate(keys, "cmd-shift-m")
         layout_path = APP / "layouts/main-powr.json"
